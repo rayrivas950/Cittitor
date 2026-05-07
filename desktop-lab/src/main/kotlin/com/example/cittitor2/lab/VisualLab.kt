@@ -35,7 +35,10 @@ data class VoiceProfile(
     val bass: Float = 0.0f,
     val treble: Float = 0.0f,
     val reverb: Float = 0.0f,
-    val volume: Float = 1.0f
+    val volume: Float = 1.0f,
+    val formant: Float = 1.0f,
+    val vibrato: Float = 0.0f,
+    val compression: Float = 0.0f
 )
 
 fun main() = application {
@@ -75,6 +78,9 @@ fun VisualLabApp() {
     var treble by remember { mutableStateOf(0.0f) }
     var reverb by remember { mutableStateOf(0.0f) }
     var volume by remember { mutableStateOf(1.0f) }
+    var formant by remember { mutableStateOf(1.0f) }
+    var vibrato by remember { mutableStateOf(0.0f) }
+    var compression by remember { mutableStateOf(0.0f) }
 
     val analyzer = remember { setupAnalyzer() }
 
@@ -148,7 +154,7 @@ fun VisualLabApp() {
                                         try {
                                             instruction?.let { 
                                                 speakFull(it, selectedModel) { 
-                                                    VoiceProfile(pitch, tempo, bass, treble, reverb, volume) 
+                                                    VoiceProfile(pitch, tempo, bass, treble, reverb, volume, formant, vibrato, compression) 
                                                 } 
                                             }
                                         } finally {
@@ -219,6 +225,13 @@ fun VisualLabApp() {
                     AudioSlider("Treble (Agudos)", treble, -10f, 20f) { treble = it }
                     AudioSlider("Reverb (Eco)", reverb, 0f, 1f) { reverb = it }
                     AudioSlider("Volumen", volume, 0f, 2f) { volume = it }
+                    
+                    Spacer(Modifier.height(8.dp))
+                    Text("Modulación Dinámica", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color.Magenta)
+                    
+                    AudioSlider("Formantes (Tamaño)", formant, 0.5f, 2.0f) { formant = it }
+                    AudioSlider("Vibrato (Temblor)", vibrato, 0f, 1f) { vibrato = it }
+                    AudioSlider("Compresión (Radio)", compression, 0f, 1f) { compression = it }
 
                     Spacer(Modifier.weight(1f))
                     
@@ -378,36 +391,48 @@ private suspend fun speak(segment: NarrationSegment, model: TtsVoiceModel, index
 private fun playWavSyncWithFilters(file: File, profile: VoiceProfile) {
     val filters = mutableListOf<String>()
     
-    // A. Pitch (Tono)
-    val targetRate = (22050 * profile.pitch).toInt()
-    filters.add("asetrate=$targetRate")
+    // 1. FORMANTES (Afectamos todo el espectro)
+    val formantRate = (22050 * profile.formant).toInt()
+    filters.add("asetrate=$formantRate")
     filters.add("aresample=44100")
     
-    // B. CREAR HEADROOM (Bajamos el volumen antes de ecualizar para dar espacio)
-    filters.add("volume=0.4") 
+    // 2. RITMO (Usamos atempo, que respeta mejor el timbre generado por el asetrate)
+    val tCorr = (profile.tempo / profile.formant).coerceIn(0.5f, 2.0f)
+    if (tCorr != 1.0f) {
+        filters.add("atempo=$tCorr")
+    }
 
-    // C. Ecualización Profesional (firequalizer)
-    // Creamos una curva: Bass afecta < 500Hz, Treble afecta > 3000Hz
+    // 3. TONO (Rubberband solo corrige la nota musical)
+    val pitchCorrection = profile.pitch / profile.formant
+    filters.add("rubberband=pitch=$pitchCorrection")
+
+    // 3. CREAR HEADROOM
+    filters.add("volume=0.5") 
+
+    // 4. Ecualización Profesional (firequalizer)
     val b = profile.bass
     val t = profile.treble
     filters.add("firequalizer=gain='if(lt(f,500),$b,if(gt(f,3000),$t,0))'")
 
-    // D. Tempo (Ritmo)
-    val totalTempo = (profile.tempo / profile.pitch).coerceIn(0.5f, 2.0f)
-    if (totalTempo != 1.0f) {
-        filters.add("atempo=$totalTempo")
+    // 5. Vibrato (Modulación estable)
+    if (profile.vibrato > 0.05f) {
+        filters.add("vibrato=f=6.5:d=${profile.vibrato * 0.4f}")
     }
 
-    // E. Reverb/Eco
+    // 6. Compresión Dinámica (Suavizada)
+    if (profile.compression > 0.05f) {
+        filters.add("compand=attacks=0.1:points=-90/-90|-45/-30|-23/-12|0/0")
+    }
+
+    // 7. Reverb/Eco
     if (profile.reverb > 0.05f) {
         val delay = (20 + (60 * profile.reverb)).toInt()
         val decay = (0.2f + (0.3f * profile.reverb))
         filters.add("aecho=0.8:0.9:$delay:$decay")
     }
 
-    // F. Recuperar Volumen y Limitar
-    // Multiplicamos por el volumen del slider y compensamos el headroom (x2.5)
-    val finalVol = profile.volume * 2.5f
+    // 8. Volumen y Limitador
+    val finalVol = profile.volume * 2.0f 
     filters.add("volume=$finalVol")
     filters.add("alimiter=limit=0.98") 
 
