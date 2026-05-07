@@ -1,0 +1,73 @@
+{
+  "version": "1.1",
+  "configurations": {
+    "default_persistence": 3,
+    "min_confidence": 0.6
+  },
+  "environments": {
+    "CAVE_ECHO": {
+      "keywords": ["cueva", "caverna", "túnel", "subterráneo", "eco", "gruta", "mina"],
+      "prepositions": ["en la", "dentro de", "hacia la"],
+      "phrases": ["la oscura cueva", "el eco de sus pasos"],
+      "blacklist_words": ["cavernícola", "platón"],
+      "reverb": 0.6,
+      "speed_factor": 0.9,
+      "pause_modifier": 1.3,
+      "persistence_segments": 5
+    },
+    "TAVERN": {
+      "keywords": ["taberna", "posada", "mesón", "bar", "cerveza", "vino", "vasos", "ruido", "gente"],
+      "prepositions": ["en la", "entró en", "desde el"],
+      "phrases": ["ruido de la taberna", "el mesonero"],
+      "reverb": 0.2,
+      "speed_factor": 1.05,
+      "pause_modifier": 0.8,
+      "persistence_segments": 4
+    },
+    "STORM": {
+      "keywords": ["tormenta", "lluvia", "trueno", "relámpago", "viento", "tempestad"],
+      "prepositions": ["bajo la", "en medio de"],
+      "phrases": ["caía la lluvia", "el estruendo del trueno"],
+      "reverb": 0.1,
+      "speed_factor": 0.95,
+      "pause_modifier": 1.1,
+      "persistence_segments": 3
+    },
+    "NATURE": {
+      "keywords": ["bosque", "selva", "árboles", "naturaleza", "pájaro", "hojas", "maleza"],
+      "prepositions": ["por el", "dentro del"],
+      "phrases": ["el espeso bosque"],
+      "reverb": 0.15,
+      "speed_factor": 0.98,
+      "pause_modifier": 1.2,
+      "persistence_segments": 3
+    },
+    "SMALL_ROOM": {
+      "keywords": ["habitación", "cuarto", "celda", "baño", "closet", "biblioteca"],
+      "prepositions": ["en el", "pequeña"],
+      "phrases": ["habitación cerrada"],
+      "reverb": 0.3,
+      "speed_factor": 1.0,
+      "pause_modifier": 0.9,
+      "persistence_segments": 2
+    },
+    "OPEN_AIR": {
+      "keywords": ["campo", "llanura", "desierto", "montaña", "exterior", "aire", "cielo"],
+      "prepositions": ["al aire", "en el"],
+      "phrases": ["campo abierto"],
+      "reverb": 0.0,
+      "speed_factor": 1.0,
+      "pause_modifier": 1.0,
+      "persistence_segments": 3
+    },
+    "SILENCE": {
+      "keywords": ["silencio", "mudo", "quieto", "calma", "paz", "absoluto"],
+      "prepositions": [],
+      "phrases": ["silencio absoluto", "nadie decía nada"],
+      "reverb": 0.05,
+      "speed_factor": 0.9,
+      "pause_modifier": 1.6,
+      "persistence_segments": 2
+    }
+  }
+}

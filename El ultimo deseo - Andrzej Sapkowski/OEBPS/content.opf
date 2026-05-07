@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<package xmlns="http://www.idpf.org/2007/opf" unique-identifier="BookID" version="2.0">
+  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:opf="http://www.idpf.org/2007/opf">
+    <dc:identifier id="BookID" opf:scheme="UUID">urn:uuid:a6e7bf0d-c053-4138-8954-f7b1d8c3bc05</dc:identifier>
+    <dc:title>El último deseo</dc:title>
+    <dc:subject>Fantasía épica</dc:subject>
+    <dc:creator opf:role="aut">Andrzej Sapkowski</dc:creator>
+    <dc:description>Geralt de Rivia, brujo y mutante sobrehumano, se gana la vida como cazador de monstruos en una tierra de magia y maravilla: con sus dos espadas al hombro -la de acero para hombres, y la de plata para bestias- da cuenta de estriges, manticoras, grifos, vampiros, quimeras y lobisomes, pero sólo cuando amenazan la paz. Irónico, cínico, descreído y siempre errante, sus pasos le llevan de pueblo en pueblo ofreciendo sus servicios, hallando las más de las veces que los auténticos monstruos se esconden bajo rostros humanos. En su camino sorteará intrigas, elegirá el mal menor, debatirá cuestiones de precio, hollará el confín del mundo y realizará su último deseo: así comienzan las aventuras del brujo Geralt de Rivia.</dc:description>
+    <dc:date opf:event="creation">2002-01-01</dc:date>
+    <dc:language>es</dc:language>
+    <meta name="cover" content="cubierta.jpg" />
+    <meta content="Geralt de Rivia" name="calibre:series" />
+    <meta content="1" name="calibre:series_index" />
+    <meta content="0.5.3" name="Sigil version" />
+  </metadata>
+  <manifest>
+    <item href="toc.ncx" id="ncx" media-type="application/x-dtbncx+xml" />
+    <item href="Images/cubierta.jpg" id="cubierta.jpg" media-type="image/jpeg" />
+    <item href="Images/ePUBlogo.png" id="ePUBlogo.png" media-type="image/png" />
+    <item href="Images/epubgratis.png" id="epubgratis.png" media-type="image/png" />
+    <item href="Styles/style.css" id="style.css" media-type="text/css" />
+    <item href="Text/Sec0025.xhtml" id="Sec0025.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0026.xhtml" id="Sec0026.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0027.xhtml" id="Sec0027.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0002.xhtml" id="Sec0002.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0003.xhtml" id="Sec0003.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0004.xhtml" id="Sec0004.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0005.xhtml" id="Sec0005.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0006.xhtml" id="Sec0006.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0007.xhtml" id="Sec0007.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0008.xhtml" id="Sec0008.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0009.xhtml" id="Sec0009.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0029.xhtml" id="Sec0029.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0030.xhtml" id="Sec0030.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0031.xhtml" id="Sec0031.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0032.xhtml" id="Sec0032.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0033.xhtml" id="Sec0033.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0034.xhtml" id="Sec0034.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0035.xhtml" id="Sec0035.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0018.xhtml" id="Sec0018.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0019.xhtml" id="Sec0019.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0020.xhtml" id="Sec0020.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0021.xhtml" id="Sec0021.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0022.xhtml" id="Sec0022.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0023.xhtml" id="Sec0023.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0037.xhtml" id="Sec0037.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0046.xhtml" id="Sec0046.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0047.xhtml" id="Sec0047.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0048.xhtml" id="Sec0048.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0049.xhtml" id="Sec0049.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0050.xhtml" id="Sec0050.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0051.xhtml" id="Sec0051.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0052.xhtml" id="Sec0052.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0053.xhtml" id="Sec0053.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0038.xhtml" id="Sec0038.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0039.xhtml" id="Sec0039.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0040.xhtml" id="Sec0040.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0041.xhtml" id="Sec0041.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0042.xhtml" id="Sec0042.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0043.xhtml" id="Sec0043.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0044.xhtml" id="Sec0044.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0045.xhtml" id="Sec0045.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0012.xhtml" id="Sec0012.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0013.xhtml" id="Sec0013.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0014.xhtml" id="Sec0014.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0015.xhtml" id="Sec0015.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0016.xhtml" id="Sec0016.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0001.xhtml" id="Sec0001.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0010.xhtml" id="Sec0010.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0011.xhtml" id="Sec0011.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0017.xhtml" id="Sec0017.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0024.xhtml" id="Sec0024.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0028.xhtml" id="Sec0028.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0036.xhtml" id="Sec0036.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0054.xhtml" id="Sec0054.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/Sec0055.xhtml" id="Sec0055.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/cover.xhtml" id="cover.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/sinopsis.xhtml" id="sinopsis.xhtml" media-type="application/xhtml+xml" />
+    <item href="Text/titulo.xhtml" id="titulo.xhtml" media-type="application/xhtml+xml" />
+  </manifest>
+  <spine toc="ncx">
+    <itemref idref="cover.xhtml" />
+    <itemref idref="sinopsis.xhtml" />
+    <itemref idref="titulo.xhtml" />
+    <itemref idref="Sec0001.xhtml" />
+    <itemref idref="Sec0002.xhtml" />
+    <itemref idref="Sec0003.xhtml" />
+    <itemref idref="Sec0004.xhtml" />
+    <itemref idref="Sec0005.xhtml" />
+    <itemref idref="Sec0006.xhtml" />
+    <itemref idref="Sec0007.xhtml" />
+    <itemref idref="Sec0008.xhtml" />
+    <itemref idref="Sec0009.xhtml" />
+    <itemref idref="Sec0010.xhtml" />
+    <itemref idref="Sec0011.xhtml" />
+    <itemref idref="Sec0012.xhtml" />
+    <itemref idref="Sec0013.xhtml" />
+    <itemref idref="Sec0014.xhtml" />
+    <itemref idref="Sec0015.xhtml" />
+    <itemref idref="Sec0016.xhtml" />
+    <itemref idref="Sec0017.xhtml" />
+    <itemref idref="Sec0018.xhtml" />
+    <itemref idref="Sec0019.xhtml" />
+    <itemref idref="Sec0020.xhtml" />
+    <itemref idref="Sec0021.xhtml" />
+    <itemref idref="Sec0022.xhtml" />
+    <itemref idref="Sec0023.xhtml" />
+    <itemref idref="Sec0024.xhtml" />
+    <itemref idref="Sec0025.xhtml" />
+    <itemref idref="Sec0026.xhtml" />
+    <itemref idref="Sec0027.xhtml" />
+    <itemref idref="Sec0028.xhtml" />
+    <itemref idref="Sec0029.xhtml" />
+    <itemref idref="Sec0030.xhtml" />
+    <itemref idref="Sec0031.xhtml" />
+    <itemref idref="Sec0032.xhtml" />
+    <itemref idref="Sec0033.xhtml" />
+    <itemref idref="Sec0034.xhtml" />
+    <itemref idref="Sec0035.xhtml" />
+    <itemref idref="Sec0036.xhtml" />
+    <itemref idref="Sec0037.xhtml" />
+    <itemref idref="Sec0038.xhtml" />
+    <itemref idref="Sec0039.xhtml" />
+    <itemref idref="Sec0040.xhtml" />
+    <itemref idref="Sec0041.xhtml" />
+    <itemref idref="Sec0042.xhtml" />
+    <itemref idref="Sec0043.xhtml" />
+    <itemref idref="Sec0044.xhtml" />
+    <itemref idref="Sec0045.xhtml" />
+    <itemref idref="Sec0046.xhtml" />
+    <itemref idref="Sec0047.xhtml" />
+    <itemref idref="Sec0048.xhtml" />
+    <itemref idref="Sec0049.xhtml" />
+    <itemref idref="Sec0050.xhtml" />
+    <itemref idref="Sec0051.xhtml" />
+    <itemref idref="Sec0052.xhtml" />
+    <itemref idref="Sec0053.xhtml" />
+    <itemref idref="Sec0054.xhtml" />
+    <itemref idref="Sec0055.xhtml" />
+  </spine>
+  <guide>
+    <reference href="Text/cover.xhtml" title="Cover" type="cover" />
+  </guide>
+</package>

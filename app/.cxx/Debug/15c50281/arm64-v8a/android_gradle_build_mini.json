@@ -1,0 +1,39 @@
+{
+  "buildFiles": [
+    "/home/raynor/AndroidStudioProjects/Cittitor2/app/src/main/cpp/CMakeLists.txt",
+    "/home/raynor/AndroidStudioProjects/Cittitor2/app/src/main/cpp/external/fftw3/CMakeLists.txt",
+    "/home/raynor/AndroidStudioProjects/Cittitor2/app/src/main/cpp/external/fftw3/FFTW3Config.cmake.in",
+    "/home/raynor/AndroidStudioProjects/Cittitor2/app/src/main/cpp/external/fftw3/FFTW3ConfigVersion.cmake.in",
+    "/home/raynor/AndroidStudioProjects/Cittitor2/app/src/main/cpp/rubberband.cmake"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "audio-engine::@6890427a1f51a3e7e1df": {
+      "artifactName": "audio-engine",
+      "abi": "arm64-v8a",
+      "output": "/home/raynor/AndroidStudioProjects/Cittitor2/app/build/intermediates/cxx/Debug/15c50281/obj/arm64-v8a/libaudio-engine.so",
+      "runtimeFiles": [
+        "/home/raynor/.gradle/caches/9.3.1/transforms/1051cbf7d7339853271b2c9f7762edda/transformed/oboe-1.9.3/prefab/modules/oboe/libs/android.arm64-v8a/liboboe.so"
+      ]
+    },
+    "fftw3f::@83c41f16a28b5146a192": {
+      "artifactName": "fftw3f",
+      "abi": "arm64-v8a",
+      "output": "/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/external/fftw3/libfftw3f.a",
+      "runtimeFiles": []
+    }
+  }
+}

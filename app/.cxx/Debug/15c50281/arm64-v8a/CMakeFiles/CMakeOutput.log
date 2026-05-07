@@ -1,0 +1,783 @@
+The target system is: Android - 1 - aarch64
+The host system is: Linux - 6.17.0-22-generic - x86_64
+Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+Compiler: /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/clang 
+Build flags: -g;-DANDROID;-fdata-sections;-ffunction-sections;-funwind-tables;-fstack-protector-strong;-no-canonical-prefixes;-D_FORTIFY_SOURCE=2;-Wformat;-Werror=format-security;
+Id flags: -c;--target=aarch64-none-linux-android26 
+
+The output was:
+0
+
+
+Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CMakeCCompilerId.o"
+
+The C compiler identification is Clang, found in "/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/3.22.1-g37088a8/CompilerIdC/CMakeCCompilerId.o"
+
+Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+Compiler: /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ 
+Build flags: -g;-DANDROID;-fdata-sections;-ffunction-sections;-funwind-tables;-fstack-protector-strong;-no-canonical-prefixes;-D_FORTIFY_SOURCE=2;-Wformat;-Werror=format-security;;-std=c++17
+Id flags: -c;--target=aarch64-none-linux-android26 
+
+The output was:
+0
+
+
+Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CMakeCXXCompilerId.o"
+
+The CXX compiler identification is Clang, found in "/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/3.22.1-g37088a8/CompilerIdCXX/CMakeCXXCompilerId.o"
+
+Detecting C compiler ABI info compiled with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_26795 && [1/2] Building C object CMakeFiles/cmTC_26795.dir/CMakeCCompilerABI.c.o
+Android (13624864, +pgo, +bolt, +lto, +mlgo, based on r530567e) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2)
+Target: aarch64-none-linux-android26
+Thread model: posix
+InstalledDir: /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin
+ (in-process)
+ "/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/clang" -cc1 -triple aarch64-none-linux-android26 -emit-obj -mrelax-all -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCCompilerABI.c -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=non-leaf -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu generic -target-feature +v8a -target-feature +fp-armv8 -target-feature +neon -target-feature +fix-cortex-a53-835769 -target-abi aapcs -debug-info-kind=constructor -dwarf-version=4 -debugger-tuning=gdb -fdebug-compilation-dir=/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp -v -ffunction-sections -fdata-sections -fcoverage-compilation-dir=/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp -resource-dir /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19 -dependency-file CMakeFiles/cmTC_26795.dir/CMakeCCompilerABI.c.o.d -MT CMakeFiles/cmTC_26795.dir/CMakeCCompilerABI.c.o -sys-header-deps -D ANDROID -D _FORTIFY_SOURCE=2 -isysroot /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot -internal-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/include -internal-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/local/include -internal-externc-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android -internal-externc-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/include -internal-externc-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include -Wformat -ferror-limit 19 -femulated-tls -stack-protector 2 -fno-signed-char -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -target-feature +outline-atomics -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_26795.dir/CMakeCCompilerABI.c.o -x c /home/raynor/Android/Sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCCompilerABI.c
+clang -cc1 version 19.0.1 based upon LLVM 19.0.1 default target x86_64-unknown-linux-gnu
+ignoring nonexistent directory "/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/local/include"
+ignoring nonexistent directory "/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/include"
+#include "..." search starts here:
+#include <...> search starts here:
+ /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/include
+ /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android
+ /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include
+End of search list.
+[2/2] Linking C executable cmTC_26795
+Android (13624864, +pgo, +bolt, +lto, +mlgo, based on r530567e) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2)
+Target: aarch64-none-linux-android26
+Thread model: posix
+InstalledDir: /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin
+ "/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld" --sysroot=/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot -EL --fix-cortex-a53-843419 -z now -z relro -z max-page-size=16384 --hash-style=gnu --eh-frame-hdr -m aarch64linux -pie -dynamic-linker /system/bin/linker64 -o cmTC_26795 /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtbegin_dynamic.o -L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/aarch64 -L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26 -L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android -L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib --build-id=sha1 --no-rosegment --no-undefined-version --fatal-warnings --no-undefined CMakeFiles/cmTC_26795.dir/CMakeCCompilerABI.c.o /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-aarch64-android.a -l:libunwind.a -ldl -lc /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-aarch64-android.a -l:libunwind.a -ldl /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtend_android.o
+
+
+
+Parsed C implicit include dir info from above output: rv=done
+  found start of include info
+  found start of implicit include info
+    add: [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/include]
+    add: [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android]
+    add: [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include]
+  end of search list found
+  collapse include dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/include] ==> [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/include]
+  collapse include dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android] ==> [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android]
+  collapse include dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include] ==> [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include]
+  implicit include dirs: [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/include;/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android;/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include]
+
+
+Parsed C implicit link information from above output:
+  link line regex: [^( *|.*[/\])(ld\.lld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\]+-)?ld|collect2)[^/\]*( |$)]
+  ignore line: [Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp]
+  ignore line: []
+  ignore line: [Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_26795 && [1/2] Building C object CMakeFiles/cmTC_26795.dir/CMakeCCompilerABI.c.o]
+  ignore line: [Android (13624864  +pgo  +bolt  +lto  +mlgo  based on r530567e) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2)]
+  ignore line: [Target: aarch64-none-linux-android26]
+  ignore line: [Thread model: posix]
+  ignore line: [InstalledDir: /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin]
+  ignore line: [ (in-process)]
+  ignore line: [ "/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/clang" -cc1 -triple aarch64-none-linux-android26 -emit-obj -mrelax-all -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCCompilerABI.c -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=non-leaf -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu generic -target-feature +v8a -target-feature +fp-armv8 -target-feature +neon -target-feature +fix-cortex-a53-835769 -target-abi aapcs -debug-info-kind=constructor -dwarf-version=4 -debugger-tuning=gdb -fdebug-compilation-dir=/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp -v -ffunction-sections -fdata-sections -fcoverage-compilation-dir=/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp -resource-dir /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19 -dependency-file CMakeFiles/cmTC_26795.dir/CMakeCCompilerABI.c.o.d -MT CMakeFiles/cmTC_26795.dir/CMakeCCompilerABI.c.o -sys-header-deps -D ANDROID -D _FORTIFY_SOURCE=2 -isysroot /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot -internal-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/include -internal-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/local/include -internal-externc-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android -internal-externc-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/include -internal-externc-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include -Wformat -ferror-limit 19 -femulated-tls -stack-protector 2 -fno-signed-char -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -target-feature +outline-atomics -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_26795.dir/CMakeCCompilerABI.c.o -x c /home/raynor/Android/Sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCCompilerABI.c]
+  ignore line: [clang -cc1 version 19.0.1 based upon LLVM 19.0.1 default target x86_64-unknown-linux-gnu]
+  ignore line: [ignoring nonexistent directory "/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/local/include"]
+  ignore line: [ignoring nonexistent directory "/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/include"]
+  ignore line: [#include "..." search starts here:]
+  ignore line: [#include <...> search starts here:]
+  ignore line: [ /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/include]
+  ignore line: [ /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android]
+  ignore line: [ /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include]
+  ignore line: [End of search list.]
+  ignore line: [[2/2] Linking C executable cmTC_26795]
+  ignore line: [Android (13624864  +pgo  +bolt  +lto  +mlgo  based on r530567e) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2)]
+  ignore line: [Target: aarch64-none-linux-android26]
+  ignore line: [Thread model: posix]
+  ignore line: [InstalledDir: /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin]
+  link line: [ "/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld" --sysroot=/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot -EL --fix-cortex-a53-843419 -z now -z relro -z max-page-size=16384 --hash-style=gnu --eh-frame-hdr -m aarch64linux -pie -dynamic-linker /system/bin/linker64 -o cmTC_26795 /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtbegin_dynamic.o -L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/aarch64 -L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26 -L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android -L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib --build-id=sha1 --no-rosegment --no-undefined-version --fatal-warnings --no-undefined CMakeFiles/cmTC_26795.dir/CMakeCCompilerABI.c.o /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-aarch64-android.a -l:libunwind.a -ldl -lc /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-aarch64-android.a -l:libunwind.a -ldl /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtend_android.o]
+    arg [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld] ==> ignore
+    arg [--sysroot=/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot] ==> ignore
+    arg [-EL] ==> ignore
+    arg [--fix-cortex-a53-843419] ==> ignore
+    arg [-znow] ==> ignore
+    arg [-zrelro] ==> ignore
+    arg [-zmax-page-size=16384] ==> ignore
+    arg [--hash-style=gnu] ==> ignore
+    arg [--eh-frame-hdr] ==> ignore
+    arg [-m] ==> ignore
+    arg [aarch64linux] ==> ignore
+    arg [-pie] ==> ignore
+    arg [-dynamic-linker] ==> ignore
+    arg [/system/bin/linker64] ==> ignore
+    arg [-o] ==> ignore
+    arg [cmTC_26795] ==> ignore
+    arg [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtbegin_dynamic.o] ==> obj [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtbegin_dynamic.o]
+    arg [-L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/aarch64] ==> dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/aarch64]
+    arg [-L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26] ==> dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26]
+    arg [-L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android] ==> dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android]
+    arg [-L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib] ==> dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib]
+    arg [--build-id=sha1] ==> ignore
+    arg [--no-rosegment] ==> ignore
+    arg [--no-undefined-version] ==> ignore
+    arg [--fatal-warnings] ==> ignore
+    arg [--no-undefined] ==> ignore
+    arg [CMakeFiles/cmTC_26795.dir/CMakeCCompilerABI.c.o] ==> ignore
+    arg [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-aarch64-android.a] ==> lib [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-aarch64-android.a]
+    arg [-l:libunwind.a] ==> lib [-l:libunwind.a]
+    arg [-ldl] ==> lib [dl]
+    arg [-lc] ==> lib [c]
+    arg [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-aarch64-android.a] ==> lib [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-aarch64-android.a]
+    arg [-l:libunwind.a] ==> lib [-l:libunwind.a]
+    arg [-ldl] ==> lib [dl]
+    arg [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtend_android.o] ==> obj [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtend_android.o]
+  remove lib [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-aarch64-android.a]
+  remove lib [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-aarch64-android.a]
+  collapse library dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/aarch64] ==> [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/aarch64]
+  collapse library dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26] ==> [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26]
+  collapse library dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android] ==> [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android]
+  collapse library dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib] ==> [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib]
+  implicit libs: [-l:libunwind.a;dl;c;-l:libunwind.a;dl]
+  implicit objs: [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtbegin_dynamic.o;/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtend_android.o]
+  implicit dirs: [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/aarch64;/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26;/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android;/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib]
+  implicit fwks: []
+
+
+Detecting CXX compiler ABI info compiled with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_5a975 && [1/2] Building CXX object CMakeFiles/cmTC_5a975.dir/CMakeCXXCompilerABI.cpp.o
+Android (13624864, +pgo, +bolt, +lto, +mlgo, based on r530567e) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2)
+Target: aarch64-none-linux-android26
+Thread model: posix
+InstalledDir: /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin
+ (in-process)
+ "/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++" -cc1 -triple aarch64-none-linux-android26 -emit-obj -mrelax-all -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=non-leaf -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu generic -target-feature +v8a -target-feature +fp-armv8 -target-feature +neon -target-feature +fix-cortex-a53-835769 -target-abi aapcs -debug-info-kind=constructor -dwarf-version=4 -debugger-tuning=gdb -fdebug-compilation-dir=/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp -v -ffunction-sections -fdata-sections -fcoverage-compilation-dir=/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp -resource-dir /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19 -dependency-file CMakeFiles/cmTC_5a975.dir/CMakeCXXCompilerABI.cpp.o.d -MT CMakeFiles/cmTC_5a975.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -D ANDROID -D _FORTIFY_SOURCE=2 -isysroot /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot -internal-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1 -internal-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/include -internal-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/local/include -internal-externc-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android -internal-externc-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/include -internal-externc-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include -Wformat -std=c++17 -fdeprecated-macro -ferror-limit 19 -femulated-tls -stack-protector 2 -fno-signed-char -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -target-feature +outline-atomics -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_5a975.dir/CMakeCXXCompilerABI.cpp.o -x c++ /home/raynor/Android/Sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCXXCompilerABI.cpp
+clang -cc1 version 19.0.1 based upon LLVM 19.0.1 default target x86_64-unknown-linux-gnu
+ignoring nonexistent directory "/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/local/include"
+ignoring nonexistent directory "/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/include"
+#include "..." search starts here:
+#include <...> search starts here:
+ /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1
+ /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/include
+ /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android
+ /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include
+End of search list.
+[2/2] Linking CXX executable cmTC_5a975
+Android (13624864, +pgo, +bolt, +lto, +mlgo, based on r530567e) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2)
+Target: aarch64-none-linux-android26
+Thread model: posix
+InstalledDir: /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin
+ "/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld" --sysroot=/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot -EL --fix-cortex-a53-843419 -z now -z relro -z max-page-size=16384 --hash-style=gnu --eh-frame-hdr -m aarch64linux -pie -dynamic-linker /system/bin/linker64 -o cmTC_5a975 /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtbegin_dynamic.o -L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/aarch64 -L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26 -L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android -L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib --build-id=sha1 --no-rosegment --no-undefined-version --fatal-warnings --no-undefined CMakeFiles/cmTC_5a975.dir/CMakeCXXCompilerABI.cpp.o -lc++ -lm /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-aarch64-android.a -l:libunwind.a -ldl -lc /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-aarch64-android.a -l:libunwind.a -ldl /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtend_android.o
+
+
+
+Parsed CXX implicit include dir info from above output: rv=done
+  found start of include info
+  found start of implicit include info
+    add: [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1]
+    add: [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/include]
+    add: [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android]
+    add: [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include]
+  end of search list found
+  collapse include dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1] ==> [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1]
+  collapse include dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/include] ==> [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/include]
+  collapse include dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android] ==> [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android]
+  collapse include dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include] ==> [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include]
+  implicit include dirs: [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1;/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/include;/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android;/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include]
+
+
+Parsed CXX implicit link information from above output:
+  link line regex: [^( *|.*[/\])(ld\.lld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\]+-)?ld|collect2)[^/\]*( |$)]
+  ignore line: [Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp]
+  ignore line: []
+  ignore line: [Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_5a975 && [1/2] Building CXX object CMakeFiles/cmTC_5a975.dir/CMakeCXXCompilerABI.cpp.o]
+  ignore line: [Android (13624864  +pgo  +bolt  +lto  +mlgo  based on r530567e) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2)]
+  ignore line: [Target: aarch64-none-linux-android26]
+  ignore line: [Thread model: posix]
+  ignore line: [InstalledDir: /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin]
+  ignore line: [ (in-process)]
+  ignore line: [ "/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++" -cc1 -triple aarch64-none-linux-android26 -emit-obj -mrelax-all -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=non-leaf -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu generic -target-feature +v8a -target-feature +fp-armv8 -target-feature +neon -target-feature +fix-cortex-a53-835769 -target-abi aapcs -debug-info-kind=constructor -dwarf-version=4 -debugger-tuning=gdb -fdebug-compilation-dir=/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp -v -ffunction-sections -fdata-sections -fcoverage-compilation-dir=/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp -resource-dir /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19 -dependency-file CMakeFiles/cmTC_5a975.dir/CMakeCXXCompilerABI.cpp.o.d -MT CMakeFiles/cmTC_5a975.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -D ANDROID -D _FORTIFY_SOURCE=2 -isysroot /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot -internal-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1 -internal-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/include -internal-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/local/include -internal-externc-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android -internal-externc-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/include -internal-externc-isystem /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include -Wformat -std=c++17 -fdeprecated-macro -ferror-limit 19 -femulated-tls -stack-protector 2 -fno-signed-char -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -target-feature +outline-atomics -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o CMakeFiles/cmTC_5a975.dir/CMakeCXXCompilerABI.cpp.o -x c++ /home/raynor/Android/Sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCXXCompilerABI.cpp]
+  ignore line: [clang -cc1 version 19.0.1 based upon LLVM 19.0.1 default target x86_64-unknown-linux-gnu]
+  ignore line: [ignoring nonexistent directory "/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/local/include"]
+  ignore line: [ignoring nonexistent directory "/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/include"]
+  ignore line: [#include "..." search starts here:]
+  ignore line: [#include <...> search starts here:]
+  ignore line: [ /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1]
+  ignore line: [ /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/include]
+  ignore line: [ /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android]
+  ignore line: [ /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include]
+  ignore line: [End of search list.]
+  ignore line: [[2/2] Linking CXX executable cmTC_5a975]
+  ignore line: [Android (13624864  +pgo  +bolt  +lto  +mlgo  based on r530567e) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2)]
+  ignore line: [Target: aarch64-none-linux-android26]
+  ignore line: [Thread model: posix]
+  ignore line: [InstalledDir: /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin]
+  link line: [ "/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld" --sysroot=/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot -EL --fix-cortex-a53-843419 -z now -z relro -z max-page-size=16384 --hash-style=gnu --eh-frame-hdr -m aarch64linux -pie -dynamic-linker /system/bin/linker64 -o cmTC_5a975 /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtbegin_dynamic.o -L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/aarch64 -L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26 -L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android -L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib --build-id=sha1 --no-rosegment --no-undefined-version --fatal-warnings --no-undefined CMakeFiles/cmTC_5a975.dir/CMakeCXXCompilerABI.cpp.o -lc++ -lm /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-aarch64-android.a -l:libunwind.a -ldl -lc /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-aarch64-android.a -l:libunwind.a -ldl /home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtend_android.o]
+    arg [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/ld.lld] ==> ignore
+    arg [--sysroot=/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot] ==> ignore
+    arg [-EL] ==> ignore
+    arg [--fix-cortex-a53-843419] ==> ignore
+    arg [-znow] ==> ignore
+    arg [-zrelro] ==> ignore
+    arg [-zmax-page-size=16384] ==> ignore
+    arg [--hash-style=gnu] ==> ignore
+    arg [--eh-frame-hdr] ==> ignore
+    arg [-m] ==> ignore
+    arg [aarch64linux] ==> ignore
+    arg [-pie] ==> ignore
+    arg [-dynamic-linker] ==> ignore
+    arg [/system/bin/linker64] ==> ignore
+    arg [-o] ==> ignore
+    arg [cmTC_5a975] ==> ignore
+    arg [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtbegin_dynamic.o] ==> obj [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtbegin_dynamic.o]
+    arg [-L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/aarch64] ==> dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/aarch64]
+    arg [-L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26] ==> dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26]
+    arg [-L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android] ==> dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android]
+    arg [-L/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib] ==> dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib]
+    arg [--build-id=sha1] ==> ignore
+    arg [--no-rosegment] ==> ignore
+    arg [--no-undefined-version] ==> ignore
+    arg [--fatal-warnings] ==> ignore
+    arg [--no-undefined] ==> ignore
+    arg [CMakeFiles/cmTC_5a975.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+    arg [-lc++] ==> lib [c++]
+    arg [-lm] ==> lib [m]
+    arg [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-aarch64-android.a] ==> lib [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-aarch64-android.a]
+    arg [-l:libunwind.a] ==> lib [-l:libunwind.a]
+    arg [-ldl] ==> lib [dl]
+    arg [-lc] ==> lib [c]
+    arg [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-aarch64-android.a] ==> lib [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-aarch64-android.a]
+    arg [-l:libunwind.a] ==> lib [-l:libunwind.a]
+    arg [-ldl] ==> lib [dl]
+    arg [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtend_android.o] ==> obj [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtend_android.o]
+  remove lib [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-aarch64-android.a]
+  remove lib [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/libclang_rt.builtins-aarch64-android.a]
+  collapse library dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/aarch64] ==> [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/aarch64]
+  collapse library dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26] ==> [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26]
+  collapse library dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android] ==> [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android]
+  collapse library dir [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib] ==> [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib]
+  implicit libs: [c++;m;-l:libunwind.a;dl;c;-l:libunwind.a;dl]
+  implicit objs: [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtbegin_dynamic.o;/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26/crtend_android.o]
+  implicit dirs: [/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/lib/clang/19/lib/linux/aarch64;/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/26;/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android;/home/raynor/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib]
+  implicit fwks: []
+
+
+Determining if the include file alloca.h exists passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_28633 && [1/2] Building C object CMakeFiles/cmTC_28633.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_28633
+
+
+
+Determining if the include file dlfcn.h exists passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_cce63 && [1/2] Building C object CMakeFiles/cmTC_cce63.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_cce63
+
+
+
+Determining if the include file inttypes.h exists passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_efe18 && [1/2] Building C object CMakeFiles/cmTC_efe18.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_efe18
+
+
+
+Determining if the include file limits.h exists passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_fae9d && [1/2] Building C object CMakeFiles/cmTC_fae9d.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_fae9d
+
+
+
+Determining if the include file malloc.h exists passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_1e634 && [1/2] Building C object CMakeFiles/cmTC_1e634.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_1e634
+
+
+
+Determining if the include file memory.h exists passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_19169 && [1/2] Building C object CMakeFiles/cmTC_19169.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_19169
+
+
+
+Determining if the include file stddef.h exists passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_4d19b && [1/2] Building C object CMakeFiles/cmTC_4d19b.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_4d19b
+
+
+
+Determining if the include file stdint.h exists passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_0331b && [1/2] Building C object CMakeFiles/cmTC_0331b.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_0331b
+
+
+
+Determining if the include file stdlib.h exists passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_16bb6 && [1/2] Building C object CMakeFiles/cmTC_16bb6.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_16bb6
+
+
+
+Determining if the include file string.h exists passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_defa6 && [1/2] Building C object CMakeFiles/cmTC_defa6.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_defa6
+
+
+
+Determining if the include file strings.h exists passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_26b71 && [1/2] Building C object CMakeFiles/cmTC_26b71.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_26b71
+
+
+
+Determining if the include file sys/types.h exists passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_b586b && [1/2] Building C object CMakeFiles/cmTC_b586b.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_b586b
+
+
+
+Determining if the include file sys/time.h exists passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_fb967 && [1/2] Building C object CMakeFiles/cmTC_fb967.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_fb967
+
+
+
+Determining if the include file sys/stat.h exists passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_c48f2 && [1/2] Building C object CMakeFiles/cmTC_c48f2.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_c48f2
+
+
+
+Determining if the include file time.h exists passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_aa567 && [1/2] Building C object CMakeFiles/cmTC_aa567.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_aa567
+
+
+
+Determining if the include file unistd.h exists passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_b62e1 && [1/2] Building C object CMakeFiles/cmTC_b62e1.dir/CheckIncludeFile.c.o
+[2/2] Linking C executable cmTC_b62e1
+
+
+
+Determining if the prototype drand48 exists for HAVE_DECL_DRAND48 passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_493a9 && [1/2] Building C object CMakeFiles/cmTC_493a9.dir/CheckPrototypeDefinition.c.o
+[2/2] Linking C executable cmTC_493a9
+
+
+
+Determining if the prototype cosl exists for HAVE_DECL_COSL passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_9b34d && [1/2] Building C object CMakeFiles/cmTC_9b34d.dir/CheckPrototypeDefinition.c.o
+[2/2] Linking C executable cmTC_9b34d
+
+
+
+Determining if the prototype sinl exists for HAVE_DECL_SINL passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_53961 && [1/2] Building C object CMakeFiles/cmTC_53961.dir/CheckPrototypeDefinition.c.o
+[2/2] Linking C executable cmTC_53961
+
+
+
+Determining if the prototype memalign exists for HAVE_DECL_MEMALIGN passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_88bb6 && [1/2] Building C object CMakeFiles/cmTC_88bb6.dir/CheckPrototypeDefinition.c.o
+[2/2] Linking C executable cmTC_88bb6
+
+
+
+Determining if the prototype posix_memalign exists for HAVE_DECL_POSIX_MEMALIGN passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_69c16 && [1/2] Building C object CMakeFiles/cmTC_69c16.dir/CheckPrototypeDefinition.c.o
+[2/2] Linking C executable cmTC_69c16
+
+
+
+Determining if the clock_gettime exist passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_0b182 && [1/2] Building C object CMakeFiles/cmTC_0b182.dir/CheckSymbolExists.c.o
+[2/2] Linking C executable cmTC_0b182
+
+
+File /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <time.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef clock_gettime
+  return ((int*)(&clock_gettime))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the gettimeofday exist passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_d7bc7 && [1/2] Building C object CMakeFiles/cmTC_d7bc7.dir/CheckSymbolExists.c.o
+[2/2] Linking C executable cmTC_d7bc7
+
+
+File /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <sys/time.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef gettimeofday
+  return ((int*)(&gettimeofday))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the getpagesize exist passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_78930 && [1/2] Building C object CMakeFiles/cmTC_78930.dir/CheckSymbolExists.c.o
+[2/2] Linking C executable cmTC_78930
+
+
+File /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <unistd.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef getpagesize
+  return ((int*)(&getpagesize))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the drand48 exist passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_4e4ce && [1/2] Building C object CMakeFiles/cmTC_4e4ce.dir/CheckSymbolExists.c.o
+[2/2] Linking C executable cmTC_4e4ce
+
+
+File /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <stdlib.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef drand48
+  return ((int*)(&drand48))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the srand48 exist passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_a2483 && [1/2] Building C object CMakeFiles/cmTC_a2483.dir/CheckSymbolExists.c.o
+[2/2] Linking C executable cmTC_a2483
+
+
+File /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <stdlib.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef srand48
+  return ((int*)(&srand48))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the memalign exist passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_43313 && [1/2] Building C object CMakeFiles/cmTC_43313.dir/CheckSymbolExists.c.o
+[2/2] Linking C executable cmTC_43313
+
+
+File /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <malloc.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef memalign
+  return ((int*)(&memalign))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the posix_memalign exist passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_386b7 && [1/2] Building C object CMakeFiles/cmTC_386b7.dir/CheckSymbolExists.c.o
+[2/2] Linking C executable cmTC_386b7
+
+
+File /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <stdlib.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef posix_memalign
+  return ((int*)(&posix_memalign))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the alloca exist passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_2157a && [1/2] Building C object CMakeFiles/cmTC_2157a.dir/CheckSymbolExists.c.o
+[2/2] Linking C executable cmTC_2157a
+
+
+File /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <alloca.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef alloca
+  return ((int*)(&alloca))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the isnan exist passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_74bf6 && [1/2] Building C object CMakeFiles/cmTC_74bf6.dir/CheckSymbolExists.c.o
+[2/2] Linking C executable cmTC_74bf6
+
+
+File /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <math.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef isnan
+  return ((int*)(&isnan))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the snprintf exist passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_ab1df && [1/2] Building C object CMakeFiles/cmTC_ab1df.dir/CheckSymbolExists.c.o
+[2/2] Linking C executable cmTC_ab1df
+
+
+File /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <stdio.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef snprintf
+  return ((int*)(&snprintf))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the strchr exist passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_3a5cc && [1/2] Building C object CMakeFiles/cmTC_3a5cc.dir/CheckSymbolExists.c.o
+[2/2] Linking C executable cmTC_3a5cc
+
+
+File /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <string.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef strchr
+  return ((int*)(&strchr))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the cosl exist passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_ad6f0 && [1/2] Building C object CMakeFiles/cmTC_ad6f0.dir/CheckSymbolExists.c.o
+[2/2] Linking C executable cmTC_ad6f0
+
+
+File /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <math.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef cosl
+  return ((int*)(&cosl))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining if the sinl exist passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_79be1 && [1/2] Building C object CMakeFiles/cmTC_79be1.dir/CheckSymbolExists.c.o
+[2/2] Linking C executable cmTC_79be1
+
+
+File /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp/CheckSymbolExists.c:
+/* */
+#include <math.h>
+
+int main(int argc, char** argv)
+{
+  (void)argv;
+#ifndef sinl
+  return ((int*)(&sinl))[argc];
+#else
+  (void)argc;
+  return 0;
+#endif
+}
+Determining size of float passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_f60cd && [1/2] Building C object CMakeFiles/cmTC_f60cd.dir/SIZEOF_FLOAT.c.o
+[2/2] Linking C executable cmTC_f60cd
+
+
+
+Determining size of double passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_e2fa4 && [1/2] Building C object CMakeFiles/cmTC_e2fa4.dir/SIZEOF_DOUBLE.c.o
+[2/2] Linking C executable cmTC_e2fa4
+
+
+
+Determining size of int passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_6e460 && [1/2] Building C object CMakeFiles/cmTC_6e460.dir/SIZEOF_INT.c.o
+[2/2] Linking C executable cmTC_6e460
+
+
+
+Determining size of long passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_fa991 && [1/2] Building C object CMakeFiles/cmTC_fa991.dir/SIZEOF_LONG.c.o
+[2/2] Linking C executable cmTC_fa991
+
+
+
+Determining size of long long passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_4ba70 && [1/2] Building C object CMakeFiles/cmTC_4ba70.dir/SIZEOF_LONG_LONG.c.o
+[2/2] Linking C executable cmTC_4ba70
+
+
+
+Determining size of unsigned int passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_2ddad && [1/2] Building C object CMakeFiles/cmTC_2ddad.dir/SIZEOF_UNSIGNED_INT.c.o
+[2/2] Linking C executable cmTC_2ddad
+
+
+
+Determining size of unsigned long passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_fc00b && [1/2] Building C object CMakeFiles/cmTC_fc00b.dir/SIZEOF_UNSIGNED_LONG.c.o
+[2/2] Linking C executable cmTC_fc00b
+
+
+
+Determining size of unsigned long long passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_5d58e && [1/2] Building C object CMakeFiles/cmTC_5d58e.dir/SIZEOF_UNSIGNED_LONG_LONG.c.o
+[2/2] Linking C executable cmTC_5d58e
+
+
+
+Determining size of size_t passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_84668 && [1/2] Building C object CMakeFiles/cmTC_84668.dir/SIZEOF_SIZE_T.c.o
+[2/2] Linking C executable cmTC_84668
+
+
+
+Determining size of ptrdiff_t passed with the following output:
+Change Dir: /home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/home/raynor/Android/Sdk/cmake/3.22.1/bin/ninja cmTC_d6304 && [1/2] Building C object CMakeFiles/cmTC_d6304.dir/SIZEOF_PTRDIFF_T.c.o
+[2/2] Linking C executable cmTC_d6304
+
+
+

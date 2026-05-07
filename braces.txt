@@ -1,0 +1,109 @@
+41:) {
+59:    BoxWithConstraints(modifier = Modifier.fillMaxSize().background(Color.White)) {
+60:        val maxWidthPx = with(density) { (maxWidth - 36.dp).toPx() } 
+62:        val maxHeightPx = with(density) { (maxHeight - 40.dp).toPx() }
+68:        LaunchedEffect(state.isLoadingBook, finalWidth, finalHeight) {
+69:            if (!state.isLoadingBook && state.pages.isEmpty()) {
+75:            }
+76:        }
+78:        if (state.isLoadingBook || (state.isPaginating && state.pages.isEmpty())) {
+82:        } else {
+85:                pageCount = { state.pages.size }
+92:            LaunchedEffect(state.showControls) {
+93:                window?.let {
+95:                    if (state.showControls) {
+97:                    } else {
+100:                    }
+101:                }
+102:            }
+105:            LaunchedEffect(state.currentPageIndex) {
+106:                if (pagerState.currentPage != state.currentPageIndex && state.currentPageIndex < state.pages.size) {
+108:                }
+109:            }
+112:            LaunchedEffect(pagerState.currentPage) {
+113:                if (pagerState.currentPage != state.currentPageIndex) {
+115:                }
+116:            }
+121:                    .pointerInput(state.pages.size) { // Re-bind si el tamaño cambia
+122:                        detectTapGestures { offset ->
+125:                            when {
+126:                                x < width * 0.3f -> {
+127:                                    if (!state.showControls) {
+130:                                    }
+131:                                }
+132:                                x > width * 0.7f -> {
+133:                                    if (!state.showControls) {
+136:                                    }
+137:                                }
+139:                            }
+140:                        }
+141:                    }
+142:            ) {
+149:            ) { pageIdx ->
+157:            }
+162:                enter = slideInVertically { -it } + fadeIn(),
+163:                exit = slideOutVertically { -it } + fadeOut(),
+165:            ) {
+169:                ) {
+175:                    ) {
+176:                        IconButton(onClick = onBack) {
+178:                        }
+179:                        Column {
+181:                                text = state.currentPage?.let { "Capítulo ${it.chapterIndex + 1}" } ?: "",
+185:                            state.chapterTitles.getOrNull(state.currentPage?.chapterIndex ?: -1)?.let {
+192:                            }
+193:                        }
+194:                    }
+195:                }
+196:            }
+201:                enter = slideInVertically { it } + fadeIn(),
+202:                exit = slideOutVertically { it } + fadeOut(),
+204:            ) {
+208:                ) {
+214:                    ) {
+217:                            onValueChange = { viewModel.jumpToPage(it.toInt()) },
+224:                        ) {
+226:                                text = "Página ${state.currentPageIndex + 1} de ${state.pages.size}",
+229:                            if (state.isPaginating) {
+235:                            }
+236:                        }
+237:                    }
+238:                }
+239:            }
+242:            if (!state.showControls) {
+243:                val currentPageText by remember { 
+244:                    derivedStateOf { "Página ${state.currentPageIndex + 1} de ${state.pages.size}" } 
+245:                }
+252:            }
+253:        }
+254:    }
+255:}
+256:}
+265:) {
+272:    ) {
+273:        page.segments.forEach { segment ->
+274:            when (segment) {
+275:                is NarrationSegment -> {
+276:                    val style = when (segment.style) {
+279:                        else -> {
+280:                            if (segment.isContinuation) {
+282:                            } else {
+284:                            }
+285:                        }
+286:                    }
+295:                }
+296:                is ImageSegment -> {
+303:                                if (page.chapterIndex == -1) {
+305:                                } else {
+307:                                }
+312:                }
+313:            }
+314:        }
+315:    }
+316:}
+319:fun LoadingOverlay(message: String) {
+323:    ) {
+324:        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+328:        }
+329:    }
+330:}

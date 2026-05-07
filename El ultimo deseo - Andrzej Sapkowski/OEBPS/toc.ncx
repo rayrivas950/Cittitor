@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE ncx PUBLIC "-//NISO//DTD ncx 2005-1//EN"
+ "http://www.daisy.org/z3986/2005/ncx-2005-1.dtd">
+<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1">
+  <head>
+    <meta name="dtb:uid" content="urn:uuid:a6e7bf0d-c053-4138-8954-f7b1d8c3bc05" />
+    <meta name="dtb:depth" content="3" />
+    <meta name="dtb:totalPageCount" content="0" />
+    <meta name="dtb:maxPageNumber" content="0" />
+  </head>
+  <docTitle>
+    <text>El último deseo</text>
+  </docTitle>
+  <navMap>
+    <navPoint id="navPoint-1" playOrder="1">
+      <navLabel>
+        <text>Cubierta</text>
+      </navLabel>
+      <content src="Text/cover.xhtml" />
+    </navPoint>
+    <navPoint id="navPoint-2" playOrder="2">
+      <navLabel>
+        <text>El último deseo</text>
+      </navLabel>
+      <content src="Text/titulo.xhtml" />
+      <navPoint id="navPoint-3" playOrder="3">
+        <navLabel>
+          <text>La voz de la razón 1</text>
+        </navLabel>
+        <content src="Text/Sec0001.xhtml" />
+      </navPoint>
+      <navPoint id="navPoint-4" playOrder="4">
+        <navLabel>
+          <text>El brujo</text>
+        </navLabel>
+        <content src="Text/Sec0002.xhtml" />
+        <navPoint id="navPoint-5" playOrder="5">
+          <navLabel>
+            <text>I</text>
+          </navLabel>
+          <content src="Text/Sec0002.xhtml#heading_id_3" />
+        </navPoint>
+        <navPoint id="navPoint-6" playOrder="6">
+          <navLabel>
+            <text>II</text>
+          </navLabel>
+          <content src="Text/Sec0003.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-7" playOrder="7">
+          <navLabel>
+            <text>III</text>
+          </navLabel>
+          <content src="Text/Sec0004.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-8" playOrder="8">
+          <navLabel>
+            <text>IV</text>
+          </navLabel>
+          <content src="Text/Sec0005.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-9" playOrder="9">
+          <navLabel>
+            <text>V</text>
+          </navLabel>
+          <content src="Text/Sec0006.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-10" playOrder="10">
+          <navLabel>
+            <text>VI</text>
+          </navLabel>
+          <content src="Text/Sec0007.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-11" playOrder="11">
+          <navLabel>
+            <text>VII</text>
+          </navLabel>
+          <content src="Text/Sec0008.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-12" playOrder="12">
+          <navLabel>
+            <text>VIII</text>
+          </navLabel>
+          <content src="Text/Sec0009.xhtml" />
+        </navPoint>
+      </navPoint>
+      <navPoint id="navPoint-13" playOrder="13">
+        <navLabel>
+          <text>La voz de la razón 2</text>
+        </navLabel>
+        <content src="Text/Sec0010.xhtml" />
+        <navPoint id="navPoint-14" playOrder="14">
+          <navLabel>
+            <text>I</text>
+          </navLabel>
+          <content src="Text/Sec0010.xhtml#heading_id_3" />
+        </navPoint>
+        <navPoint id="navPoint-15" playOrder="15">
+          <navLabel>
+            <text>II</text>
+          </navLabel>
+          <content src="Text/Sec0011.xhtml" />
+        </navPoint>
+      </navPoint>
+      <navPoint id="navPoint-16" playOrder="16">
+        <navLabel>
+          <text>La semilla de la verdad</text>
+        </navLabel>
+        <content src="Text/Sec0012.xhtml" />
+        <navPoint id="navPoint-17" playOrder="17">
+          <navLabel>
+            <text>I</text>
+          </navLabel>
+          <content src="Text/Sec0012.xhtml#heading_id_3" />
+        </navPoint>
+        <navPoint id="navPoint-18" playOrder="18">
+          <navLabel>
+            <text>II</text>
+          </navLabel>
+          <content src="Text/Sec0013.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-19" playOrder="19">
+          <navLabel>
+            <text>III</text>
+          </navLabel>
+          <content src="Text/Sec0014.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-20" playOrder="20">
+          <navLabel>
+            <text>IV</text>
+          </navLabel>
+          <content src="Text/Sec0015.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-21" playOrder="21">
+          <navLabel>
+            <text>V</text>
+          </navLabel>
+          <content src="Text/Sec0016.xhtml" />
+        </navPoint>
+      </navPoint>
+      <navPoint id="navPoint-22" playOrder="22">
+        <navLabel>
+          <text>La voz de la razón 3</text>
+        </navLabel>
+        <content src="Text/Sec0017.xhtml" />
+      </navPoint>
+      <navPoint id="navPoint-23" playOrder="23">
+        <navLabel>
+          <text>El mal menor</text>
+        </navLabel>
+        <content src="Text/Sec0018.xhtml" />
+        <navPoint id="navPoint-24" playOrder="24">
+          <navLabel>
+            <text>I</text>
+          </navLabel>
+          <content src="Text/Sec0018.xhtml#heading_id_29" />
+        </navPoint>
+        <navPoint id="navPoint-25" playOrder="25">
+          <navLabel>
+            <text>II</text>
+          </navLabel>
+          <content src="Text/Sec0019.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-26" playOrder="26">
+          <navLabel>
+            <text>III</text>
+          </navLabel>
+          <content src="Text/Sec0020.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-27" playOrder="27">
+          <navLabel>
+            <text>IV</text>
+          </navLabel>
+          <content src="Text/Sec0021.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-28" playOrder="28">
+          <navLabel>
+            <text>V</text>
+          </navLabel>
+          <content src="Text/Sec0022.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-29" playOrder="29">
+          <navLabel>
+            <text>VI</text>
+          </navLabel>
+          <content src="Text/Sec0023.xhtml" />
+        </navPoint>
+      </navPoint>
+      <navPoint id="navPoint-30" playOrder="30">
+        <navLabel>
+          <text>La voz de la razón 4</text>
+        </navLabel>
+        <content src="Text/Sec0024.xhtml" />
+      </navPoint>
+      <navPoint id="navPoint-31" playOrder="31">
+        <navLabel>
+          <text>Cuestión de precio</text>
+        </navLabel>
+        <content src="Text/Sec0025.xhtml" />
+        <navPoint id="navPoint-32" playOrder="32">
+          <navLabel>
+            <text>I</text>
+          </navLabel>
+          <content src="Text/Sec0025.xhtml#heading_id_3" />
+        </navPoint>
+        <navPoint id="navPoint-33" playOrder="33">
+          <navLabel>
+            <text>II</text>
+          </navLabel>
+          <content src="Text/Sec0026.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-34" playOrder="34">
+          <navLabel>
+            <text>III</text>
+          </navLabel>
+          <content src="Text/Sec0027.xhtml" />
+        </navPoint>
+      </navPoint>
+      <navPoint id="navPoint-35" playOrder="35">
+        <navLabel>
+          <text>La voz de la razón 5</text>
+        </navLabel>
+        <content src="Text/Sec0028.xhtml" />
+      </navPoint>
+      <navPoint id="navPoint-36" playOrder="36">
+        <navLabel>
+          <text>El confín del mundo</text>
+        </navLabel>
+        <content src="Text/Sec0029.xhtml" />
+        <navPoint id="navPoint-37" playOrder="37">
+          <navLabel>
+            <text>I</text>
+          </navLabel>
+          <content src="Text/Sec0029.xhtml#heading_id_3" />
+        </navPoint>
+        <navPoint id="navPoint-38" playOrder="38">
+          <navLabel>
+            <text>II</text>
+          </navLabel>
+          <content src="Text/Sec0030.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-39" playOrder="39">
+          <navLabel>
+            <text>III</text>
+          </navLabel>
+          <content src="Text/Sec0031.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-40" playOrder="40">
+          <navLabel>
+            <text>IV</text>
+          </navLabel>
+          <content src="Text/Sec0032.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-41" playOrder="41">
+          <navLabel>
+            <text>V</text>
+          </navLabel>
+          <content src="Text/Sec0033.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-42" playOrder="42">
+          <navLabel>
+            <text>VI</text>
+          </navLabel>
+          <content src="Text/Sec0034.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-43" playOrder="43">
+          <navLabel>
+            <text>VII</text>
+          </navLabel>
+          <content src="Text/Sec0035.xhtml" />
+        </navPoint>
+      </navPoint>
+      <navPoint id="navPoint-44" playOrder="44">
+        <navLabel>
+          <text>La voz de la razón 6</text>
+        </navLabel>
+        <content src="Text/Sec0036.xhtml" />
+      </navPoint>
+      <navPoint id="navPoint-45" playOrder="45">
+        <navLabel>
+          <text>El último deseo</text>
+        </navLabel>
+        <content src="Text/Sec0037.xhtml" />
+        <navPoint id="navPoint-46" playOrder="46">
+          <navLabel>
+            <text>I</text>
+          </navLabel>
+          <content src="Text/Sec0037.xhtml#heading_id_3" />
+        </navPoint>
+        <navPoint id="navPoint-47" playOrder="47">
+          <navLabel>
+            <text>II</text>
+          </navLabel>
+          <content src="Text/Sec0038.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-48" playOrder="48">
+          <navLabel>
+            <text>III</text>
+          </navLabel>
+          <content src="Text/Sec0039.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-49" playOrder="49">
+          <navLabel>
+            <text>IV</text>
+          </navLabel>
+          <content src="Text/Sec0040.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-50" playOrder="50">
+          <navLabel>
+            <text>V</text>
+          </navLabel>
+          <content src="Text/Sec0041.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-51" playOrder="51">
+          <navLabel>
+            <text>VI</text>
+          </navLabel>
+          <content src="Text/Sec0042.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-52" playOrder="52">
+          <navLabel>
+            <text>VII</text>
+          </navLabel>
+          <content src="Text/Sec0043.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-53" playOrder="53">
+          <navLabel>
+            <text>VIII</text>
+          </navLabel>
+          <content src="Text/Sec0044.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-54" playOrder="54">
+          <navLabel>
+            <text>IX</text>
+          </navLabel>
+          <content src="Text/Sec0045.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-55" playOrder="55">
+          <navLabel>
+            <text>X</text>
+          </navLabel>
+          <content src="Text/Sec0046.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-56" playOrder="56">
+          <navLabel>
+            <text>XI</text>
+          </navLabel>
+          <content src="Text/Sec0047.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-57" playOrder="57">
+          <navLabel>
+            <text>XII</text>
+          </navLabel>
+          <content src="Text/Sec0048.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-58" playOrder="58">
+          <navLabel>
+            <text>XIII</text>
+          </navLabel>
+          <content src="Text/Sec0049.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-59" playOrder="59">
+          <navLabel>
+            <text>XIV</text>
+          </navLabel>
+          <content src="Text/Sec0050.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-60" playOrder="60">
+          <navLabel>
+            <text>XV</text>
+          </navLabel>
+          <content src="Text/Sec0051.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-61" playOrder="61">
+          <navLabel>
+            <text>XVI</text>
+          </navLabel>
+          <content src="Text/Sec0052.xhtml" />
+        </navPoint>
+        <navPoint id="navPoint-62" playOrder="62">
+          <navLabel>
+            <text>XVII</text>
+          </navLabel>
+          <content src="Text/Sec0053.xhtml" />
+        </navPoint>
+      </navPoint>
+      <navPoint id="navPoint-63" playOrder="63">
+        <navLabel>
+          <text>La voz de la razón 7</text>
+        </navLabel>
+        <content src="Text/Sec0054.xhtml" />
+        <navPoint id="navPoint-64" playOrder="64">
+          <navLabel>
+            <text>I</text>
+          </navLabel>
+          <content src="Text/Sec0054.xhtml#heading_id_3" />
+        </navPoint>
+        <navPoint id="navPoint-65" playOrder="65">
+          <navLabel>
+            <text>II</text>
+          </navLabel>
+          <content src="Text/Sec0055.xhtml" />
+        </navPoint>
+      </navPoint>
+    </navPoint>
+  </navMap>
+</ncx>

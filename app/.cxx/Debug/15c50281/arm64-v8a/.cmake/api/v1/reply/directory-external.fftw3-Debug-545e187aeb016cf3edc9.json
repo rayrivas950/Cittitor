@@ -1,0 +1,170 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"install"
+		],
+		"files" : 
+		[
+			"external/fftw3/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 374,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 379,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 385,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 387,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 394,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 429,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 438,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 445,
+				"parent" : 0
+			}
+		]
+	},
+	"installers" : 
+	[
+		{
+			"backtrace" : 1,
+			"component" : "Unspecified",
+			"destination" : "lib",
+			"paths" : 
+			[
+				"external/fftw3/libfftw3f.a"
+			],
+			"targetId" : "fftw3f::@83c41f16a28b5146a192",
+			"targetIndex" : 1,
+			"type" : "target"
+		},
+		{
+			"backtrace" : 2,
+			"component" : "Unspecified",
+			"destination" : "lib",
+			"paths" : 
+			[
+				"external/fftw3/libfftw3f.a"
+			],
+			"targetId" : "fftw3f::@83c41f16a28b5146a192",
+			"targetIndex" : 1,
+			"type" : "target"
+		},
+		{
+			"backtrace" : 3,
+			"component" : "Unspecified",
+			"destination" : "include",
+			"paths" : 
+			[
+				"external/fftw3/api/fftw3.h"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 4,
+			"component" : "Unspecified",
+			"destination" : "include",
+			"paths" : 
+			[
+				"external/fftw3/api/fftw3.f",
+				"external/fftw3/api/fftw3l.f03",
+				"external/fftw3/api/fftw3q.f03"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 5,
+			"component" : "Unspecified",
+			"destination" : "include",
+			"paths" : 
+			[
+				"/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/external/fftw3/fftw3.f03"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 6,
+			"component" : "Development",
+			"destination" : "lib/pkgconfig",
+			"paths" : 
+			[
+				"/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/external/fftw3/fftw3f.pc"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 7,
+			"component" : "Development",
+			"destination" : "lib/cmake/fftw3f",
+			"paths" : 
+			[
+				"/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/external/fftw3/FFTW3fConfig.cmake",
+				"/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/external/fftw3/FFTW3fConfigVersion.cmake"
+			],
+			"type" : "file"
+		},
+		{
+			"backtrace" : 8,
+			"component" : "Development",
+			"destination" : "lib/cmake/fftw3f",
+			"exportName" : "FFTW3LibraryDepends",
+			"exportTargets" : 
+			[
+				{
+					"id" : "fftw3f::@83c41f16a28b5146a192",
+					"index" : 1
+				}
+			],
+			"paths" : 
+			[
+				"external/fftw3/CMakeFiles/Export/lib/cmake/fftw3f/FFTW3LibraryDepends.cmake"
+			],
+			"type" : "export"
+		}
+	],
+	"paths" : 
+	{
+		"build" : "external/fftw3",
+		"source" : "external/fftw3"
+	}
+}

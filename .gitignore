@@ -1,0 +1,30 @@
+# Android
+.gradle/
+build/
+app/build/
+desktop-lab/build/
+local.properties
+.bundle/
+vendor/
+
+# Kotlin / Java
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.bz2
+
+# Modelos y Datos pesados (usaremos LFS para lo necesario)
+*.onnx
+*.data
+*.bin
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

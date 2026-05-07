@@ -1,0 +1,14 @@
+/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/audio-engine.dir
+/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/edit_cache.dir
+/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/rebuild_cache.dir
+/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/list_install_components.dir
+/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/install.dir
+/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/install/local.dir
+/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/CMakeFiles/install/strip.dir
+/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/external/fftw3/CMakeFiles/fftw3f.dir
+/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/external/fftw3/CMakeFiles/edit_cache.dir
+/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/external/fftw3/CMakeFiles/rebuild_cache.dir
+/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/external/fftw3/CMakeFiles/list_install_components.dir
+/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/external/fftw3/CMakeFiles/install.dir
+/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/external/fftw3/CMakeFiles/install/local.dir
+/home/raynor/AndroidStudioProjects/Cittitor2/app/.cxx/Debug/15c50281/arm64-v8a/external/fftw3/CMakeFiles/install/strip.dir
