@@ -47,50 +47,83 @@ class TextSegmenter {
      */
     fun segmentByDialogues(text: String): List<DialogueBlock> {
         val blocks = mutableListOf<DialogueBlock>()
+        
+        // Normalización tipográfica de guiones sucios a guion largo (em-dash)
+        val normalized = text.replace(Regex("""^[-–]\s*"""), "—")
+                             .replace(Regex("""\s+[-–]\s+"""), " — ")
+                             .replace(Regex("""\s+[-–](?=[.,;:!?])"""), " —")
+                             
         var i = 0
-        val chars = text.toCharArray()
+        val chars = normalized.toCharArray()
         var current = StringBuilder()
 
         while (i < chars.size) {
             val c = chars[i]
             when (c) {
                 '—' -> {
-                    if (current.isNotEmpty()) { blocks.add(DialogueBlock(current.toString(), BlockType.NARRATION)); current.clear() }
-                    current.append(c); i++
-                    while (i < chars.size && chars[i] != '—' && chars[i] != '\n') { current.append(chars[i]); i++ }
-                    if (i < chars.size && chars[i] == '—') {
-                        current.append(chars[i])
-                        val content = current.toString()
-                        val isIncise = content.length < 60 && listOf("dijo", "exclamó", "preguntó", "murmuró", "asintió", "pensó").any { content.contains(it) }
-                        blocks.add(DialogueBlock(content, if (isIncise) BlockType.INCISE else BlockType.DIALOGUE))
-                    } else {
-                        blocks.add(DialogueBlock(current.toString(), BlockType.DIALOGUE))
+                    if (current.isNotEmpty()) {
+                        val str = current.toString()
+                        if (str.isNotBlank()) blocks.add(DialogueBlock(str, BlockType.NARRATION))
+                        current.clear()
                     }
-                    current.clear()
-                }
-                '(' -> {
-                    if (current.isNotEmpty()) { blocks.add(DialogueBlock(current.toString(), BlockType.NARRATION)); current.clear() }
                     current.append(c); i++
-                    while (i < chars.size && chars[i] != ')') { current.append(chars[i]); i++ }
-                    if (i < chars.size) current.append(chars[i])
-                    blocks.add(DialogueBlock(current.toString(), BlockType.PARENTHETICAL))
-                    current.clear()
+                    while (i < chars.size && chars[i] != '—' && chars[i] != '\n') { 
+                        current.append(chars[i]); i++ 
+                    }
+                    
+                    val content = current.toString()
+                    val isFirstInParagraph = blocks.isEmpty()
+                    val prevIsDialogue = blocks.lastOrNull()?.type == BlockType.DIALOGUE
+                    
+                    // Un bloque con guion es Inciso si NO es el primero y (tiene verbo inquit O el anterior fue diálogo).
+                    val hasInciseVerb = isInciseContent(content)
+                    val isIncise = !isFirstInParagraph && (hasInciseVerb || prevIsDialogue)
+                    
+                    blocks.add(DialogueBlock(content, if (isIncise) BlockType.INCISE else BlockType.DIALOGUE))
                 }
-                '"', '«' -> {
-                    if (current.isNotEmpty()) { blocks.add(DialogueBlock(current.toString(), BlockType.NARRATION)); current.clear() }
-                    val closing = if (c == '«') '»' else c
+                '(', '[', '{' -> {
+                    if (current.isNotEmpty()) {
+                        if (current.toString().isNotBlank()) blocks.add(DialogueBlock(current.toString(), BlockType.NARRATION))
+                        current.clear() 
+                    }
+                    val closing = if (c == '(') ')' else if (c == '[') ']' else '}'
                     current.append(c); i++
                     while (i < chars.size && chars[i] != closing) { current.append(chars[i]); i++ }
-                    if (i < chars.size) current.append(chars[i])
-                    blocks.add(DialogueBlock(current.toString(), BlockType.DIALOGUE))
-                    current.clear()
+                    if (i < chars.size) { current.append(chars[i]); i++ }
+                    blocks.add(DialogueBlock(current.toString(), BlockType.PARENTHETICAL))
                 }
-                else -> current.append(c)
+                '"', '«', '“', '‘' -> {
+                    if (current.isNotEmpty()) {
+                        if (current.toString().isNotBlank()) blocks.add(DialogueBlock(current.toString(), BlockType.NARRATION))
+                        current.clear() 
+                    }
+                    val closing = when (c) {
+                        '«' -> '»'
+                        '“' -> '”'
+                        '‘' -> '’'
+                        else -> c
+                    }
+                    current.append(c); i++
+                    while (i < chars.size && chars[i] != closing) { current.append(chars[i]); i++ }
+                    if (i < chars.size) { current.append(chars[i]); i++ }
+                    blocks.add(DialogueBlock(current.toString(), BlockType.DIALOGUE))
+                }
+                else -> {
+                    current.append(c)
+                    i++
+                }
             }
-            i++
         }
-        if (current.isNotEmpty()) blocks.add(DialogueBlock(current.toString(), BlockType.NARRATION))
-        return blocks.filter { it.text.trim().isNotEmpty() }
+        if (current.toString().isNotBlank()) {
+            blocks.add(DialogueBlock(current.toString(), BlockType.NARRATION))
+        }
+        return blocks
+    }
+
+    private fun isInciseContent(content: String): Boolean {
+        val lower = content.lowercase()
+        val verbs = listOf("dijo", "exclamó", "preguntó", "murmuró", "asintió", "pensó", "repuso", "intervino", "ordenó", "pidió", "suplicó", "advirtió", "señaló", "declaró", "objetó", "gritó", "vociferó", "rugió", "chilló", "espetó", "susurró", "musitó", "balbuceó", "masculló", "farfulló", "ronroneó", "añadió", "continuó", "replicó", "concluyó", "afirmó", "negó", "aseguró", "explicó")
+        return verbs.any { lower.contains(it) }
     }
 
     /**

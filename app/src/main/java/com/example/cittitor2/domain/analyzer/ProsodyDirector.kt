@@ -30,15 +30,18 @@ class ProsodyDirector(
             "Eran", "Estaba", "Ellos", "Ella", "Este", "Esta", "Ese", "Esa", "Aquel", 
             "Como", "Donde", "Desde", "Hasta", "Para", "Por", "Solo", "Sólo",
             "Tenían", "Era", "Fueron", "Vio", "Miró", "Susurró", "Gritó", "Dio",
-            "Aquello", "Todo", "Todos", "Muchas", "Muchos", "Habían"
+            "Aquello", "Todo", "Todos", "Muchas", "Muchos", "Habían",
+            "El", "La", "Los", "Las", "Un", "Una", "Unos", "Unas", "Y", "O", "Ni", 
+            "Que", "Si", "No", "Sí", "Con", "De", "A", "Al", "Del", "Su", "Mi", 
+            "Tu", "Te", "Se", "Me", "Nos", "Le", "Les", "Lo"
         )
         
         private val MALE_PRONOUNS = setOf("él", "el", "muchacho", "anciano", "hombre", "niño", "padre", "hermano", "señor", "rey")
         private val FEMALE_PRONOUNS = setOf("ella", "la", "muchacha", "anciana", "mujer", "niña", "madre", "hermana", "señora", "reina")
     }
 
-    private val shoutKeywords = listOf("gritó", "exclamó", "vociferó", "rugió", "bramó")
-    private val whisperKeywords = listOf("susurró", "murmuró", "siseó", "chistó")
+    private val shoutKeywords = listOf("gritó", "exclamó", "vociferó", "rugió", "bramó", "chilló", "espetó")
+    private val whisperKeywords = listOf("susurró", "murmuró", "siseó", "chistó", "musitó", "balbuceó", "masculló", "farfulló", "ronroneó")
     private val thoughtKeywords = listOf("pensó", "reflexionó", "meditó", "creyó")
     private val laughKeywords = listOf("rió", "carcajeó", "bromeó", "sonrió", "divertido")
     private val sadKeywords = listOf("sollozó", "lloró", "triste", "apenado", "lamentó")
@@ -48,8 +51,8 @@ class ProsodyDirector(
     private val sighKeywords = listOf("suspiró", "exhaló", "cansado", "resignado")
     
     private val sarcasmKeywords = listOf("claro", "seguro", "maravilloso", "perfecto", "genial", "increíble", "gracias")
-    private val performativeKeywords = listOf("lentamente", "pausado", "tenso", "temor", "asustado", "miedo", "oscuro", "tembló", "frío", "cuidadosa")
-    private val inquitKeywords = listOf("dijo", "contestó", "respondió", "preguntó", "exclamó", "añadió", "comentó", "gritó", "susurró")
+    private val performativeKeywords = listOf("lentamente", "pausado", "tenso", "temor", "asustado", "miedo", "oscuro", "tembló", "frío", "cuidadosa", "prometió", "aceptó", "rechazó", "denegó", "bendijo", "maldecía", "agradeció", "ordenó", "pidió", "suplicó", "advirtió", "mintió", "interrumpió", "asintió")
+    private val inquitKeywords = listOf("dijo", "contestó", "respondió", "preguntó", "exclamó", "añadió", "comentó", "gritó", "susurró", "repuso", "continuó", "replicó", "intervino", "concluyó", "recitó", "afirmó", "negó", "aseguró", "explicó", "advirtió", "señaló", "declaró", "objetó")
 
     // MAPEO DE INTENSIDADES BASE POR AMBIENTE
     private val ambientIntensities = mapOf(
@@ -102,9 +105,15 @@ class ProsodyDirector(
         // --- MEMORIA DE PERSONAJES ---
         var character = if (isDialogue) detectCharacter(nextContext) else null
         if (isDialogue && character == null) {
-            character = if (activeSpeakers.size >= 2) {
-                activeSpeakers.firstOrNull { it != lastSpeaker } ?: activeSpeakers.lastOrNull()
-            } else { lastSpeaker }
+            character = if (activeSpeakers.size == 2) {
+                // Ping-Pong de memoria: Alternamos estrictamente entre los 2 hablantes
+                activeSpeakers.firstOrNull { it != lastSpeaker }
+            } else if (activeSpeakers.size > 2) {
+                // Fallback si hay múltiples, asumimos que sigue hablando o usamos el último conocido distinto
+                activeSpeakers.firstOrNull { it != lastSpeaker } ?: lastSpeaker
+            } else {
+                lastSpeaker
+            }
         }
         
         character?.let { 
@@ -255,7 +264,7 @@ class ProsodyDirector(
         val textLower = text.lowercase()
 
         when {
-            shoutKeywords.any { nextLower.contains(it) } || text.contains("!!") -> { emotion = NarrationEmotion.SHOUT; speed = 1.12f }
+            shoutKeywords.any { nextLower.contains(it) } || text.contains("!!") || text.contains("!?") -> { emotion = NarrationEmotion.SHOUT; speed = 1.15f }
             angryKeywords.any { nextLower.contains(it) } -> { emotion = NarrationEmotion.ANGRY; speed = 1.05f }
             whisperKeywords.any { nextLower.contains(it) } -> { emotion = NarrationEmotion.WHISPER; speed = 0.85f }
             thoughtKeywords.any { nextLower.contains(it) } -> { emotion = NarrationEmotion.THOUGHT; speed = 0.95f }
@@ -263,7 +272,7 @@ class ProsodyDirector(
             laughKeywords.any { nextLower.contains(it) || textLower.contains(it) } -> { emotion = NarrationEmotion.HAPPY; speed = 1.02f }
             sadKeywords.any { nextLower.contains(it) || textLower.contains(it) } -> { emotion = NarrationEmotion.SAD; speed = 0.88f }
             gaspKeywords.any { nextLower.contains(it) || textLower.contains(it) } -> { emotion = NarrationEmotion.GASP; speed = 1.05f }
-            doubtKeywords.any { nextLower.contains(it) || textLower.contains(it) } -> { emotion = NarrationEmotion.DOUBT; speed = 0.92f }
+            doubtKeywords.any { nextLower.contains(it) || textLower.contains(it) } || text.contains("...") || text.contains("…") -> { emotion = NarrationEmotion.DOUBT; speed = 0.82f }
             performativeKeywords.any { nextLower.contains(it) || textLower.contains(it) } -> { emotion = NarrationEmotion.SUSPENSE; speed = 0.90f }
             text.contains("?") -> { speed = 0.95f }
         }
@@ -272,12 +281,27 @@ class ProsodyDirector(
 
     private fun detectCharacter(context: String): String? {
         val hasInquit = inquitKeywords.any { context.lowercase().contains(it) }
+        
+        // 1. Inferencia tradicional por Verbo Dicendi (Inquit)
         if (hasInquit) {
-            PROPER_NOUN_REGEX.find(context)?.let {
-                val candidate = it.value.trim()
-                if (!NAME_BLACKLIST.contains(candidate) && !commonWords.contains(candidate.lowercase())) return candidate
+            PROPER_NOUN_REGEX.findAll(context).forEach { match ->
+                val candidate = match.value.trim()
+                if (!NAME_BLACKLIST.contains(candidate) && !commonWords.contains(candidate.lowercase())) {
+                    return candidate
+                }
             }
         }
+        
+        // 2. Inferencia por Action Tag (El personaje realiza una acción inmediatamente después de hablar)
+        // Buscamos si el contexto empieza con un sustantivo propio (ej: "—Geralt suspiró.")
+        val firstWordMatch = Regex("""^\s*—?\s*([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)\b""").find(context)
+        if (firstWordMatch != null) {
+            val candidate = firstWordMatch.groupValues[1].trim()
+            if (!NAME_BLACKLIST.contains(candidate) && !commonWords.contains(candidate.lowercase())) {
+                return candidate
+            }
+        }
+        
         return null
     }
 

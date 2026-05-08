@@ -60,8 +60,15 @@ fun VisualLabApp() {
     var instruction by remember { mutableStateOf<NarrationInstruction?>(null) }
     var isAnalyzing by remember { mutableStateOf(false) }
     var isPlaying by remember { mutableStateOf(false) }
-    var reproductionJob by remember { mutableStateOf<Job?>(null) }
+    var playingSegmentIndex by remember { mutableStateOf<Int?>(null) }
+    var activePlaybackJob by remember { mutableStateOf<Job?>(null) }
     
+    val stopPlayback = {
+        activePlaybackJob?.cancel()
+        ProcessBuilder("pkill", "ffplay").start()
+        isPlaying = false
+        playingSegmentIndex = null
+    }
     val models = remember {
         listOf(
             TtsVoiceModel("Claude (MX)", "vits-piper-es_MX-claude-high", "es_MX-claude-high.onnx"),
@@ -100,9 +107,7 @@ fun VisualLabApp() {
                                         selected = selectedModel == model,
                                         onClick = { 
                                             if (selectedModel != model) {
-                                                reproductionJob?.cancel()
-                                                ProcessBuilder("pkill", "ffplay").start()
-                                                isPlaying = false
+                                                stopPlayback()
                                                 selectedModel = model
                                             }
                                         }
@@ -149,9 +154,10 @@ fun VisualLabApp() {
                             Button(
                                 onClick = {
                                     isAnalyzing = true
-                                    reproductionJob = scope.launch {
+                                    activePlaybackJob = scope.launch {
                                         try {
                                             isPlaying = true
+                                            playingSegmentIndex = null
                                             instruction?.let { 
                                                 speakFull(it, selectedModel, scope) { 
                                                     VoiceProfile(pitch, tempo, bass, treble, reverb, volume, formant, vibrato, compression) 
@@ -172,11 +178,7 @@ fun VisualLabApp() {
                             }
                         } else {
                             Button(
-                                onClick = {
-                                    reproductionJob?.cancel()
-                                    ProcessBuilder("pkill", "ffplay").start()
-                                    isPlaying = false
-                                },
+                                onClick = { stopPlayback() },
                                 colors = ButtonDefaults.buttonColors(containerColor = Color.Red)
                             ) {
                                 Icon(Icons.Default.Close, null)
@@ -191,9 +193,7 @@ fun VisualLabApp() {
                             onClick = {
                                 inputText = ""
                                 instruction = null
-                                reproductionJob?.cancel()
-                                ProcessBuilder("pkill", "ffplay").start()
-                                isPlaying = false
+                                stopPlayback()
                                 File("/tmp/").listFiles { _, name -> name.startsWith("lab_seg_") }?.forEach { it.delete() }
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = Color.Gray),
@@ -209,8 +209,33 @@ fun VisualLabApp() {
                     
                     LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         instruction?.segments?.let { segments ->
-                            items(segments) { segment ->
-                                SegmentCard(segment)
+                            items(segments.size) { index ->
+                                val segment = segments[index]
+                                SegmentCard(
+                                    index = index,
+                                    segment = segment,
+                                    model = selectedModel,
+                                    baseProfile = VoiceProfile(pitch, tempo, bass, treble, reverb, volume, formant, vibrato, compression),
+                                    isPlaying = isPlaying && playingSegmentIndex == index,
+                                    onPlay = { overrideProfile, overrideSpeed, overridePause ->
+                                        stopPlayback()
+                                        isPlaying = true
+                                        playingSegmentIndex = index
+                                        activePlaybackJob = scope.launch(Dispatchers.IO) {
+                                            try {
+                                                val customSegment = segment.copy(
+                                                    speedOverride = overrideSpeed,
+                                                    pauseAfterMs = overridePause
+                                                )
+                                                speakSingleSegment(index, customSegment, selectedModel, overrideProfile)
+                                            } finally {
+                                                isPlaying = false
+                                                playingSegmentIndex = null
+                                            }
+                                        }
+                                    },
+                                    onStop = { stopPlayback() }
+                                )
                             }
                         }
                     }
@@ -267,31 +292,56 @@ fun AudioSlider(label: String, value: Float, min: Float, max: Float, onValueChan
 }
 
 @Composable
-fun SegmentCard(segment: NarrationSegment) {
+fun SegmentCard(
+    index: Int,
+    segment: NarrationSegment,
+    model: TtsVoiceModel,
+    baseProfile: VoiceProfile,
+    isPlaying: Boolean,
+    onPlay: (VoiceProfile, Float, Int) -> Unit,
+    onStop: () -> Unit
+) {
+    var isExpanded by remember { mutableStateOf(false) }
+    
+    // Overrides locales (inicializados con los valores de la IA / Base)
+    var localSpeed by remember { mutableStateOf(segment.speedOverride ?: 1.0f) }
+    var localPause by remember { mutableStateOf(segment.pauseAfterMs) }
+    var localPitch by remember { mutableStateOf(baseProfile.pitch) }
+    var localVolume by remember { mutableStateOf(baseProfile.volume) }
+    var localBass by remember { mutableStateOf(baseProfile.bass) }
+    var localTreble by remember { mutableStateOf(baseProfile.treble) }
+
     val color = when(segment.emotion.name) {
         "SHOUT" -> Color(0xFFB71C1C)
         "WHISPER" -> Color(0xFF1A237E)
         "SUSPENSE" -> Color(0xFF4A148C)
         "HAPPY" -> Color(0xFFFBC02D)
         "ANGRY" -> Color(0xFFE65100)
+        "DOUBT" -> Color(0xFF006064)
+        "THOUGHT" -> Color(0xFF33691E)
         else -> Color(0xFF424242)
     }
 
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(8.dp),
-        colors = CardDefaults.cardColors(containerColor = color.copy(alpha = 0.2f))
+        onClick = { isExpanded = !isExpanded },
+        colors = CardDefaults.cardColors(containerColor = color.copy(alpha = if (isPlaying) 0.5f else 0.2f))
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(modifier = Modifier.size(10.dp).background(color, RoundedCornerShape(5.dp)))
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = segment.characterName ?: "NARRADOR",
+                    text = "${index + 1}. ${segment.characterName ?: "NARRADOR"}",
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp
                 )
                 Spacer(modifier = Modifier.weight(1f))
+                if (isPlaying) {
+                    Icon(Icons.Default.PlayArrow, contentDescription = "Playing", tint = Color.Green, modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
+                }
                 Text(
                     text = "${segment.emotion} (${String.format("%.2f", segment.intensity)})",
                     fontSize = 12.sp,
@@ -307,13 +357,55 @@ fun SegmentCard(segment: NarrationSegment) {
                 lineHeight = 22.sp
             )
             
-            if (segment.ambientType != null) {
-                Text(
-                    text = "Ambiente: ${segment.ambientType}",
-                    fontSize = 10.sp,
-                    color = Color.Cyan.copy(alpha = 0.7f),
-                    modifier = Modifier.padding(top = 4.dp)
-                )
+            if (isExpanded) {
+                Spacer(modifier = Modifier.height(12.dp))
+                HorizontalDivider(color = Color.DarkGray)
+                Spacer(modifier = Modifier.height(8.dp))
+                
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text("Género inferido: ${segment.suggestedGender.name}", fontSize = 11.sp, color = Color.Cyan.copy(alpha = 0.8f))
+                    Text("Ambiente: ${segment.ambientType?.name ?: "NONE"}", fontSize = 11.sp, color = Color.Cyan.copy(alpha = 0.8f))
+                }
+                
+                Spacer(modifier = Modifier.height(8.dp))
+                
+                Text("Sobrescritura Local (Overrides)", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.Yellow)
+                
+                AudioSlider("Piper Speed (Normal=1.0)", localSpeed, 0.5f, 2.0f) { localSpeed = it }
+                AudioSlider("Pausa Posterior (ms)", localPause.toFloat(), 0f, 2000f) { localPause = it.toInt() }
+                AudioSlider("Tono (Pitch)", localPitch, 0.5f, 2.0f) { localPitch = it }
+                AudioSlider("Volumen Local", localVolume, 0f, 2f) { localVolume = it }
+                AudioSlider("Graves (Bass)", localBass, -10f, 20f) { localBass = it }
+                AudioSlider("Agudos (Treble)", localTreble, -10f, 20f) { localTreble = it }
+
+                Spacer(modifier = Modifier.height(12.dp))
+                
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    if (isPlaying) {
+                        Button(onClick = onStop, colors = ButtonDefaults.buttonColors(containerColor = Color.Red)) {
+                            Icon(Icons.Default.Close, null)
+                            Spacer(Modifier.width(4.dp))
+                            Text("Detener")
+                        }
+                    } else {
+                        Button(
+                            onClick = { 
+                                val overriddenProfile = baseProfile.copy(
+                                    pitch = localPitch, 
+                                    volume = localVolume,
+                                    bass = localBass,
+                                    treble = localTreble
+                                )
+                                onPlay(overriddenProfile, localSpeed, localPause)
+                            },
+                            colors = ButtonDefaults.buttonColors(containerColor = Color.Green.copy(alpha = 0.5f))
+                        ) {
+                            Icon(Icons.Default.PlayArrow, null)
+                            Spacer(Modifier.width(4.dp))
+                            Text("Probar Segmento")
+                        }
+                    }
+                }
             }
         }
     }
@@ -397,14 +489,15 @@ private suspend fun generateWav(
     profile: VoiceProfile,
     wavFile: File
 ) {
-    val speed = 1.0f / profile.tempo
+    // IMPORTANTE: Piper recibe el speedOverride decidido por ProsodyDirector (o el override local del UI)
+    val finalSpeed = segment.speedOverride ?: 1.0f
     val command = listOf(
         "../bin/bin/sherpa-onnx-offline-tts",
         "--vits-model=../app/src/main/assets/tts/piper/${model.dir}/${model.onnx}",
         "--vits-tokens=../app/src/main/assets/tts/piper/${model.dir}/tokens.txt",
         "--vits-data-dir=../app/src/main/assets/espeak-ng-data",
         "--output-filename=${wavFile.absolutePath}",
-        "--speed=$speed",
+        "--speed=$finalSpeed",
         segment.text
     )
 
@@ -416,6 +509,32 @@ private suspend fun generateWav(
         }
     } catch (e: Exception) {
         e.printStackTrace()
+    }
+}
+
+private suspend fun speakSingleSegment(
+    index: Int,
+    segment: NarrationSegment,
+    model: TtsVoiceModel,
+    profile: VoiceProfile
+) {
+    val sessionId = System.currentTimeMillis()
+    val wavFile = File("/tmp/lab_seg_${sessionId}_single.wav")
+    
+    val cleanText = segment.text.trim()
+    val ghostText = if (model.name.contains("Dave")) {
+        if (cleanText.endsWith(".")) cleanText.dropLast(1) + " ," else "$cleanText ,"
+    } else {
+        if (cleanText.endsWith(".")) "$cleanText ." else "$cleanText. ."
+    }
+    
+    val ghostSegment = segment.copy(text = ghostText)
+    
+    try {
+        generateWav(index, ghostSegment, model, profile, wavFile)
+        playWavSyncWithFilters(wavFile, profile, segment.pauseAfterMs.toLong())
+    } finally {
+        if (wavFile.exists()) wavFile.delete()
     }
 }
 
