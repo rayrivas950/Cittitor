@@ -77,7 +77,16 @@ class SherpaTtsEngine(private val context: Context) {
             for (segment in instruction.segments) {
                 if (segment.text.isBlank()) continue
                 
-                val chunks = splitTextIntoChunks(segment.text, 200)
+                // --- TRUCO DE LA PALABRA FANTASMA ---
+                val cleanText = segment.text.trim()
+                val isDave = currentModel?.id?.contains("dave", ignoreCase = true) == true
+                val ghostText = if (isDave) {
+                    if (cleanText.endsWith(".")) cleanText.dropLast(1) + " ," else cleanText + " ,"
+                } else {
+                    if (cleanText.endsWith(".")) cleanText + " ." else cleanText + ". ."
+                }
+                
+                val chunks = splitTextIntoChunks(ghostText, 200)
                 val prosody = getProsodyForEmotion(segment.emotion)
                 val speed = segment.speedOverride ?: prosody.lengthScale
 
@@ -100,8 +109,12 @@ class SherpaTtsEngine(private val context: Context) {
                     }
                 }
 
-                if (segment.pauseAfterMs > 0) {
-                    val silenceSamples = FloatArray((segment.pauseAfterMs * sampleRate / 1000).toInt())
+                // --- CALIBRACIÓN DE SILENCIO PCM ---
+                // Piper inyecta ~200ms naturales de latencia por la "palabra fantasma" añadida arriba.
+                // Restamos esa latencia base de la pausa que solicita el ProsodyDirector.
+                val latencyCompensatedPauseMs = (segment.pauseAfterMs - 200).coerceAtLeast(0)
+                if (latencyCompensatedPauseMs > 0) {
+                    val silenceSamples = FloatArray((latencyCompensatedPauseMs * sampleRate / 1000).toInt())
                     onAudioAvailable("", silenceSamples)
                 }
             }

@@ -34,7 +34,6 @@ fun LibraryScreen(
     onEpubImported: (Uri) -> Unit,
     onDeleteBook: (Long) -> Unit,
     onBookClick: (Long) -> Unit,
-    onDebugClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val epubPickerLauncher = rememberLauncherForActivityResult(
@@ -47,15 +46,7 @@ fun LibraryScreen(
         topBar = {
             TopAppBar(
                 title = { Text("Mi Biblioteca", style = MaterialTheme.typography.headlineMedium) },
-                actions = {
-                    IconButton(onClick = onDebugClick) {
-                        Icon(
-                            imageVector = Icons.Default.Refresh, // Usamos refresh como tune placeholder
-                            contentDescription = "Laboratorio de Voz",
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                },
+                actions = {},
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background
                 )

@@ -77,9 +77,6 @@ class MainActivity : ComponentActivity() {
                             onBookClick = { bookId ->
                                 navController.navigate("reader/$bookId")
                             },
-                            onDebugClick = {
-                                navController.navigate("voice_debug")
-                            },
                             modifier = Modifier.fillMaxSize()
                         )
                     }
@@ -103,17 +100,7 @@ class MainActivity : ComponentActivity() {
                         )
                     }
 
-                    composable("voice_debug") {
-                        val debugFactory = object : ViewModelProvider.Factory {
-                            override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                                return com.example.cittitor2.presentation.debug.VoiceDebugViewModel(applicationContext) as T
-                            }
-                        }
-                        val debugViewModel: com.example.cittitor2.presentation.debug.VoiceDebugViewModel = 
-                            viewModel(factory = debugFactory)
-                        
-                        com.example.cittitor2.presentation.debug.VoiceDebugScreen(viewModel = debugViewModel)
-                    }
+
                 }
             }
         }
