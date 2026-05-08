@@ -23,11 +23,10 @@ import com.example.cittitor2.data.db.model.NarrationSegment
 import com.example.cittitor2.domain.analyzer.*
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import java.io.File
-import java.util.concurrent.LinkedBlockingQueue
-import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.*
-import kotlin.coroutines.coroutineContext
+import kotlinx.coroutines.channels.Channel
+import java.io.File
+import java.util.concurrent.TimeUnit
 
 data class VoiceProfile(
     val pitch: Float = 1.0f,
@@ -149,16 +148,18 @@ fun VisualLabApp() {
                         if (!isPlaying) {
                             Button(
                                 onClick = {
+                                    isAnalyzing = true
                                     reproductionJob = scope.launch {
-                                        isPlaying = true
                                         try {
+                                            isPlaying = true
                                             instruction?.let { 
-                                                speakFull(it, selectedModel) { 
+                                                speakFull(it, selectedModel, scope) { 
                                                     VoiceProfile(pitch, tempo, bass, treble, reverb, volume, formant, vibrato, compression) 
                                                 } 
                                             }
                                         } finally {
                                             isPlaying = false
+                                            isAnalyzing = false
                                         }
                                     }
                                 },
@@ -341,54 +342,84 @@ private fun setupAnalyzer(): NarrationAnalyzer? {
 private suspend fun speakFull(
     instruction: NarrationInstruction, 
     model: TtsVoiceModel, 
-    getProfile: () -> VoiceProfile
+    scope: CoroutineScope,
+    voiceProfileProvider: () -> VoiceProfile
 ) {
+    // Transmitimos File, Profile y la pausa en ms
+    val audioChannel = Channel<Triple<File, VoiceProfile, Long>>(capacity = 1)
     val sessionId = System.currentTimeMillis()
-    instruction.segments.forEachIndexed { index, segment ->
-        yield() // Chequeo automático de cancelación
-        
-        // Leemos el perfil actual justo antes de cada frase
-        val currentProfile = getProfile()
-        speak(segment, model, index, sessionId, currentProfile)
-        
-        delay(segment.pauseAfterMs.toLong())
+
+    val producerJob = scope.launch(Dispatchers.IO) {
+        try {
+            instruction.segments.forEachIndexed { index, segment ->
+                if (!isActive) return@forEachIndexed
+                val wavFile = File("/tmp/lab_seg_${sessionId}_$index.wav")
+                     // "TRUCO DE LA PALABRA FANTASMA" (Bifurcado por modelo)
+                val cleanText = segment.text.trim()
+                val ghostText = if (model.name.contains("Dave")) {
+                    // Candidato 2 para Dave: La Coma.
+                    // Fuerza una inflexión suspendida muy estable, menos dependiente del ruido estocástico.
+                    if (cleanText.endsWith(".")) cleanText.dropLast(1) + " ," else cleanText + " ,"
+                } else {
+                    // Configuración general exitosa (Miro, Claude)
+                    if (cleanText.endsWith(".")) cleanText + " ." else cleanText + ". ."
+                }
+                
+                val ghostSegment = segment.copy(text = ghostText)
+                generateWav(index, ghostSegment, model, voiceProfileProvider(), wavFile)
+                audioChannel.send(Triple(wavFile, voiceProfileProvider(), segment.pauseAfterMs.toLong()))
+                // ELIMINADO: delay(segment.pauseAfterMs.toLong()) -> El productor ya no se duerme.
+            }
+
+        } finally {
+            audioChannel.close()
+        }
+    }
+
+    try {
+        while (scope.isActive) {
+            val next = audioChannel.receiveCatching().getOrNull() ?: break
+            val (wavFile, profile, pauseMs) = next
+            playWavSyncWithFilters(wavFile, profile, pauseMs)
+            if (wavFile.exists()) wavFile.delete()
+        }
+    } catch (e: Exception) {
+        println("⚠️ Consumidor finalizado o interrumpido")
+    } finally {
+        producerJob.cancel()
     }
 }
 
-private suspend fun speak(segment: NarrationSegment, model: TtsVoiceModel, index: Int, sessionId: Long, profile: VoiceProfile) {
-    val wavFile = File("/tmp/lab_seg_${sessionId}_$index.wav")
-    
-    // 1. Generar audio base (Piper)
+private suspend fun generateWav(
+    index: Int,
+    segment: NarrationSegment,
+    model: TtsVoiceModel,
+    profile: VoiceProfile,
+    wavFile: File
+) {
+    val speed = 1.0f / profile.tempo
     val command = listOf(
         "../bin/bin/sherpa-onnx-offline-tts",
         "--vits-model=../app/src/main/assets/tts/piper/${model.dir}/${model.onnx}",
         "--vits-tokens=../app/src/main/assets/tts/piper/${model.dir}/tokens.txt",
         "--vits-data-dir=../app/src/main/assets/espeak-ng-data",
         "--output-filename=${wavFile.absolutePath}",
-        "--speed=${segment.speedOverride ?: 1.0f}",
+        "--speed=$speed",
         segment.text
     )
 
     try {
         println("[Productor] Generando segmento $index: ${segment.text.take(30)}...")
-        val process = ProcessBuilder(command).inheritIO().start()
-        val finished = withContext(Dispatchers.IO) {
+        val process = ProcessBuilder(command).start()
+        withContext(Dispatchers.IO) {
             process.waitFor(10, TimeUnit.SECONDS)
-        }
-
-        if (finished && process.exitValue() == 0 && wavFile.exists()) {
-            // 2. Aplicar Filtros y Reproducir (Consumidor)
-            playWavSyncWithFilters(wavFile, profile)
-            wavFile.delete()
-        } else {
-            System.err.println("❌ Error en segmento $index (Exit: ${process.exitValue()})")
         }
     } catch (e: Exception) {
         e.printStackTrace()
     }
 }
 
-private fun playWavSyncWithFilters(file: File, profile: VoiceProfile) {
+private fun playWavSyncWithFilters(file: File, profile: VoiceProfile, pauseAfterMs: Long) {
     val filters = mutableListOf<String>()
     
     // 1. FORMANTES (Afectamos todo el espectro)
@@ -436,21 +467,27 @@ private fun playWavSyncWithFilters(file: File, profile: VoiceProfile) {
     filters.add("volume=$finalVol")
     filters.add("alimiter=limit=0.98") 
 
+    // G. Suavizado y Padding
+    filters.add("adelay=300|300")
+    filters.add("afade=t=in:ss=0.3:d=0.1")
+    
+    // APAD INTELIGENTE: Como la tubería ya no pierde audio, usamos exactamente 
+    // la pausa que pide el director (con un escudo mínimo de 250ms para el hardware).
+    val totalPadSeconds = (pauseAfterMs / 1000.0f).coerceAtLeast(0.25f)
+    filters.add("apad=pad_dur=$totalPadSeconds")
+
     val filterStr = if (filters.isNotEmpty()) filters.joinToString(",") else "anull"
 
-    println("[Consumidor] Comando FFplay: ffplay -af \"$filterStr\" ...")
+    println("[Consumidor] Comando FFmpeg Pipe -> FFplay: aplicando filtros...")
     
-    val ffplayCmd = listOf(
-        "ffplay", 
-        "-nodisp", 
-        "-autoexit", 
-        "-af", filterStr,
-        file.absolutePath
-    )
+    // TUBERÍA MAESTRA: ffmpeg procesa los filtros y respeta la duración extendida,
+    // luego se lo pasa a ffplay por la entrada estándar (-) para que lo reproduzca íntegro.
+    val bashCommand = "ffmpeg -v quiet -i '${file.absolutePath}' -af \"$filterStr\" -f wav - | ffplay -nodisp -autoexit -i -"
+    
+    val command = listOf("/bin/sh", "-c", bashCommand)
     
     try {
-        // inheritIO() para ver si hay errores de filtros en la consola
-        ProcessBuilder(ffplayCmd).inheritIO().start().waitFor()
+        ProcessBuilder(command).inheritIO().start().waitFor()
     } catch (e: Exception) {
         println("❌ Error en reproducción: ${e.message}")
     }
