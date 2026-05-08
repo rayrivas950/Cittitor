@@ -467,13 +467,19 @@ private fun playWavSyncWithFilters(file: File, profile: VoiceProfile, pauseAfter
     filters.add("volume=$finalVol")
     filters.add("alimiter=limit=0.98") 
 
-    // G. Suavizado y Padding
-    filters.add("adelay=300|300")
-    filters.add("afade=t=in:ss=0.3:d=0.1")
+    // G. Suavizado y Padding (Calibrado para Tubería)
+    // Reducimos el adelay al mínimo vital (50ms) para que la voz empiece casi al instante.
+    filters.add("adelay=50|50")
+    filters.add("afade=t=in:ss=0.05:d=0.05")
     
-    // APAD INTELIGENTE: Como la tubería ya no pierde audio, usamos exactamente 
-    // la pausa que pide el director (con un escudo mínimo de 250ms para el hardware).
-    val totalPadSeconds = (pauseAfterMs / 1000.0f).coerceAtLeast(0.25f)
+    // APAD INTELIGENTE COMPENSADO:
+    // Piper genera silencios naturales (puntuación) de ~200-300ms.
+    // Levantar el proceso ffplay toma ~100ms.
+    // Total latencia base = ~400ms.
+    // Solo añadimos padding extra si ProsodyDirector pide una pausa mayor a la latencia base.
+    val baseHardwarePad = 0.15f // Mínimo para que el cierre de buffer no corte la voz
+    val extraSemanticPause = ((pauseAfterMs - 400) / 1000.0f).coerceAtLeast(0.0f)
+    val totalPadSeconds = baseHardwarePad + extraSemanticPause
     filters.add("apad=pad_dur=$totalPadSeconds")
 
     val filterStr = if (filters.isNotEmpty()) filters.joinToString(",") else "anull"
