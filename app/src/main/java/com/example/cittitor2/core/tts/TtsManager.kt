@@ -254,6 +254,10 @@ class TtsManager(private val context: Context) {
         }
     }
 
+    fun setSpeedMultiplier(multiplier: Float) {
+        engine.speedMultiplier = multiplier
+    }
+
     private fun stripHtml(html: String): String {
         return html.replace(Regex("<[^>]*>"), "")
             .replace("&nbsp;", " ")

@@ -77,7 +77,10 @@ data class ReaderStateV2(
     val ttsState: TtsState = TtsState.NOT_INITIALIZED,
     val ttsBufferMs: Long = 0,
     val readingPageIndex: Int? = null,
-    val isFirstOpening: Boolean = false
+    val isFirstOpening: Boolean = false,
+    /** Multiplicador de velocidad global (0.5 = mitad, 1.0 = normal, 2.0 = doble).
+     *  Se aplica proporcionalmente a todas las emociones: finalSpeed = emotionSpeed × multiplier. */
+    val speedMultiplier: Float = 1.0f
 ) {
     /** Acceso conveniente a la página actual, o null si no hay páginas todavía. */
     val currentPage: PageV2? get() = pages.getOrNull(currentPageIndex)

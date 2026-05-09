@@ -148,6 +148,9 @@ fun ReaderScreen(
                 pageCount = { maxOf(state.pages.size, state.estimatedTotalPages, state.currentPageIndex + 1) }
             )
 
+            var showSpeedMenu by remember { mutableStateOf(false) }
+            val speedSheetState = rememberModalBottomSheetState()
+
             val view = LocalView.current
             val window = (view.context as? Activity)?.window
             
@@ -269,6 +272,13 @@ fun ReaderScreen(
                         ) {
                             IconButton(onClick = onBack) {
                                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Atrás")
+                            }
+                            IconButton(onClick = { showSpeedMenu = true }) {
+                                Icon(
+                                    imageVector = Icons.Default.Speed,
+                                    contentDescription = "Velocidad",
+                                    tint = if (state.speedMultiplier != 1.0f) MaterialTheme.colorScheme.primary else readerColors.text
+                                )
                             }
                             Column(modifier = Modifier.weight(1f).clickable { /* Abrir TOC? */ }) {
                                 Text(
@@ -468,6 +478,68 @@ fun ReaderScreen(
                             .alpha(0.6f),
                         color = Color.Gray
                     )
+                }
+
+                if (showSpeedMenu) {
+                    ModalBottomSheet(
+                        onDismissRequest = { showSpeedMenu = false },
+                        sheetState = speedSheetState,
+                        containerColor = readerColors.surface,
+                        dragHandle = { BottomSheetDefaults.DragHandle(color = Color.Gray.copy(alpha = 0.5f)) }
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 24.dp)
+                                .padding(bottom = 32.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = "Velocidad de Narración",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = readerColors.text
+                            )
+                            Spacer(modifier = Modifier.height(16.dp))
+                            
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = "${String.format("%.2f", state.speedMultiplier)}x",
+                                    style = MaterialTheme.typography.headlineSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.width(70.dp)
+                                )
+                                Slider(
+                                    value = state.speedMultiplier,
+                                    onValueChange = viewModel::setSpeedMultiplier,
+                                    valueRange = 0.5f..2.5f,
+                                    modifier = Modifier.weight(1f),
+                                    steps = 19 // Incrementos de 0.1
+                                )
+                            }
+                            
+                            Text(
+                                text = "Ajusta el ritmo base de todas las voces",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = Color.Gray
+                            )
+                            
+                            Spacer(modifier = Modifier.height(16.dp))
+                            Button(
+                                onClick = { viewModel.setSpeedMultiplier(1.0f) },
+                                modifier = Modifier.fillMaxWidth(),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = readerColors.text.copy(alpha = 0.1f),
+                                    contentColor = readerColors.text
+                                )
+                            ) {
+                                Text("Restablecer (1.0x)")
+                            }
+                        }
+                    }
                 }
             }
         }

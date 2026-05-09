@@ -2,7 +2,9 @@ package com.example.cittitor2.core.tts
 
 import android.content.Context
 import android.util.Log
+import com.example.cittitor2.core.audio.AudioEngine
 import com.example.cittitor2.data.db.model.NarrationInstruction
+import com.example.cittitor2.domain.tts.getEmotionProfile
 import com.example.cittitor2.presentation.reader.TtsModel
 import com.k2fsa.sherpa.onnx.*
 import kotlinx.coroutines.sync.Mutex
@@ -22,6 +24,9 @@ class SherpaTtsEngine(private val context: Context) {
     private val mutex = Mutex()
     private var tts: OfflineTts? = null
     private var currentModel: TtsModel? = null
+
+    /** Multiplicador global de velocidad. Se aplica proporcionalmente a todas las emociones. */
+    @Volatile var speedMultiplier: Float = 1.0f
 
     /**
      * Inicializa o cambia el modelo de TTS.
@@ -72,73 +77,81 @@ class SherpaTtsEngine(private val context: Context) {
         if (instruction.segments.isEmpty()) return
 
         val sampleRate = 22050
-        val oldPriority = android.os.Process.getThreadPriority(android.os.Process.myTid())
+        val model = currentModel ?: return
+
         try {
             for (segment in instruction.segments) {
                 if (segment.text.isBlank()) continue
-                
+
+                // --- PERFIL EMOCIONAL ---
+                // Obtenemos los valores de timbre/color para esta emoción y modelo.
+                val profile = getEmotionProfile(model, segment.emotion)
+
+                // Aplicamos el perfil al AudioEngine nativo (Rubber Band + BiQuad EQ).
+                // Esto afecta el PCM que ya viene de Sherpa antes de enviarlo a Oboe.
+                if (AudioEngine.isEngineReady()) {
+                    AudioEngine.setVoiceProfile(
+                        pitch   = profile.pitch,
+                        formant = profile.formant,
+                        tempo   = 1.0,   // El tempo lo controla Sherpa directamente con 'speed'
+                        bass    = profile.bass,
+                        treble  = profile.treble,
+                        reverb  = profile.reverb,
+                        delay   = 0.0,
+                        jitter  = profile.jitter,
+                        shimmer = profile.shimmer
+                    )
+                }
+
+                // --- VELOCIDAD FINAL: emocion × multiplicador del usuario ---
+                val emotionSpeed = segment.speedOverride ?: profile.speed
+                val finalSpeed = (emotionSpeed * speedMultiplier).coerceIn(0.4f, 3.0f)
+
                 // --- TRUCO DE LA PALABRA FANTASMA ---
                 val cleanText = segment.text.trim()
-                val isDave = currentModel?.id?.contains("dave", ignoreCase = true) == true
+                val isDave = model.id.contains("dave", ignoreCase = true)
                 val ghostText = if (isDave) {
                     if (cleanText.endsWith(".")) cleanText.dropLast(1) + " ," else cleanText + " ,"
                 } else {
                     if (cleanText.endsWith(".")) cleanText + " ." else cleanText + ". ."
                 }
-                
+
                 val chunks = splitTextIntoChunks(ghostText, 200)
-                val prosody = getProsodyForEmotion(segment.emotion)
-                val speed = segment.speedOverride ?: prosody.lengthScale
 
                 for (chunkText in chunks) {
                     val result = mutex.withLock {
                         val activeTts = tts ?: return@withLock null
-                        activeTts.generate(chunkText, voiceId, speed)
+                        activeTts.generate(chunkText, voiceId, finalSpeed)
                     }
 
                     if (result != null && result.samples.isNotEmpty()) {
-                        // DIAGNÓSTICO: Verificar si el audio es mudo
-                        val maxAmp = result.samples.maxOfOrNull { kotlin.math.abs(it) } ?: 0f
-                        if (maxAmp < 0.0001f) {
-                            Log.w(TAG, "ALERTA: Sherpa generó audio mudo para: $chunkText (Amp: $maxAmp)")
+                        // Aplicar volumen del perfil escalando las muestras PCM
+                        val volSamples = if (profile.volume != 1.0f) {
+                            FloatArray(result.samples.size) {
+                                (result.samples[it] * profile.volume).coerceIn(-0.98f, 0.98f)
+                            }
                         } else {
-                            Log.d(TAG, "Audio generado: ${result.samples.size} muestras, Amp Máx: $maxAmp")
+                            result.samples
                         }
-                        
-                        onAudioAvailable(chunkText, result.samples)
+
+                        val maxAmp = volSamples.maxOfOrNull { kotlin.math.abs(it) } ?: 0f
+                        if (maxAmp < 0.0001f) {
+                            Log.w(TAG, "ALERTA: Audio mudo para: $chunkText")
+                        }
+                        onAudioAvailable(chunkText, volSamples)
                     }
                 }
 
                 // --- CALIBRACIÓN DE SILENCIO PCM ---
-                // Piper inyecta ~200ms naturales de latencia por la "palabra fantasma" añadida arriba.
-                // Restamos esa latencia base de la pausa que solicita el ProsodyDirector.
                 val latencyCompensatedPauseMs = (segment.pauseAfterMs - 200).coerceAtLeast(0)
                 if (latencyCompensatedPauseMs > 0) {
                     val silenceSamples = FloatArray((latencyCompensatedPauseMs * sampleRate / 1000).toInt())
                     onAudioAvailable("", silenceSamples)
                 }
             }
-        } finally {
-            android.os.Process.setThreadPriority(oldPriority)
-        }
-    }
-
-    private data class ProsodyParams(val lengthScale: Float, val pitch: Float, val noiseScale: Float, val noiseScaleW: Float)
-
-    private fun getProsodyForEmotion(emotion: com.example.cittitor2.data.db.model.NarrationEmotion): ProsodyParams {
-        return when(emotion) {
-            com.example.cittitor2.data.db.model.NarrationEmotion.SHOUT -> 
-                ProsodyParams(lengthScale = 0.88f, pitch = 1.15f, noiseScale = 0.85f, noiseScaleW = 0.80f)
-            com.example.cittitor2.data.db.model.NarrationEmotion.WHISPER -> 
-                ProsodyParams(lengthScale = 1.18f, pitch = 0.88f, noiseScale = 0.30f, noiseScaleW = 0.85f)
-            com.example.cittitor2.data.db.model.NarrationEmotion.THOUGHT -> 
-                ProsodyParams(lengthScale = 1.05f, pitch = 0.95f, noiseScale = 0.50f, noiseScaleW = 0.50f)
-            com.example.cittitor2.data.db.model.NarrationEmotion.SUSPENSE -> 
-                ProsodyParams(lengthScale = 1.12f, pitch = 0.92f, noiseScale = 0.40f, noiseScaleW = 0.40f)
-            com.example.cittitor2.data.db.model.NarrationEmotion.LAUGH -> 
-                ProsodyParams(lengthScale = 0.95f, pitch = 1.05f, noiseScale = 0.90f, noiseScaleW = 0.80f)
-            else -> // NEUTRAL
-                ProsodyParams(lengthScale = 1.00f, pitch = 1.00f, noiseScale = 0.60f, noiseScaleW = 0.60f)
+        } catch (e: Exception) {
+            Log.e(TAG, "Error en generateStreaming", e)
+            throw e
         }
     }
 

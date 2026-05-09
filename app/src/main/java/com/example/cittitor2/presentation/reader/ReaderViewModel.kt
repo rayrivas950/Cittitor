@@ -545,6 +545,11 @@ class ReaderViewModel(
         ttsManager.setModel(model)
     }
 
+    fun setSpeedMultiplier(factor: Float) {
+        _state.update { it.copy(speedMultiplier = factor) }
+        ttsManager.setSpeedMultiplier(factor)
+    }
+
     /**
      * Inicia o reanuda la narración.
      */

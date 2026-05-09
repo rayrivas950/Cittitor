@@ -310,6 +310,7 @@ fun SegmentCard(
     var localVolume by remember { mutableStateOf(baseProfile.volume) }
     var localBass by remember { mutableStateOf(baseProfile.bass) }
     var localTreble by remember { mutableStateOf(baseProfile.treble) }
+    var localFormant by remember { mutableStateOf(baseProfile.formant) }
 
     val color = when(segment.emotion.name) {
         "SHOUT" -> Color(0xFFB71C1C)
@@ -374,6 +375,7 @@ fun SegmentCard(
                 AudioSlider("Piper Speed (Normal=1.0)", localSpeed, 0.5f, 2.0f) { localSpeed = it }
                 AudioSlider("Pausa Posterior (ms)", localPause.toFloat(), 0f, 2000f) { localPause = it.toInt() }
                 AudioSlider("Tono (Pitch)", localPitch, 0.5f, 2.0f) { localPitch = it }
+                AudioSlider("Formantes (Cavidad)", localFormant, 0.5f, 2.0f) { localFormant = it }
                 AudioSlider("Volumen Local", localVolume, 0f, 2f) { localVolume = it }
                 AudioSlider("Graves (Bass)", localBass, -10f, 20f) { localBass = it }
                 AudioSlider("Agudos (Treble)", localTreble, -10f, 20f) { localTreble = it }
@@ -391,7 +393,8 @@ fun SegmentCard(
                         Button(
                             onClick = { 
                                 val overriddenProfile = baseProfile.copy(
-                                    pitch = localPitch, 
+                                    pitch = localPitch,
+                                    formant = localFormant,
                                     volume = localVolume,
                                     bass = localBass,
                                     treble = localTreble
